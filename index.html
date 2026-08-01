@@ -209,6 +209,374 @@ footer{border-top:3px double var(--rule); margin-top:44px; padding:22px 0 42px; 
   </defs>
 </svg>
 
+<style id="lodore-enhance-css">
+/* ===== 00-base.css ===== */
+/* ============================================================================
+   LODORE ENHANCE — shared UI primitives (sheet/modal, toast, chips, buttons).
+   Reuses the app's existing CSS custom-property tokens so it themes for free.
+   ============================================================================ */
+
+/* ---- generic touch-friendly button ---- */
+.lod-btn{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:700; font-size:15px;
+  min-height:44px; padding:8px 14px; border:2px solid var(--rule); border-radius:10px;
+  background:var(--card); color:var(--ink); cursor:pointer; -webkit-tap-highlight-color:transparent}
+.lod-btn:active{transform:translateY(1px)}
+.lod-btn.primary{background:var(--river); color:#fff; border-color:var(--river)}
+.lod-btn.danger{background:var(--red); color:#fff; border-color:var(--red)}
+.lod-btn.ghost{background:transparent}
+.lod-btn[disabled]{opacity:.5; cursor:default}
+
+/* ---- modal sheet ---- */
+.lod-sheet-back{position:fixed; inset:0; z-index:900; background:rgba(15,12,10,.55);
+  display:flex; align-items:stretch; justify-content:center; padding:0; overscroll-behavior:contain;
+  animation:lodFade .12s ease}
+@keyframes lodFade{from{opacity:0}to{opacity:1}}
+.lod-sheet-panel{background:var(--paper); color:var(--ink); width:min(760px,100%); max-height:100%;
+  display:flex; flex-direction:column; box-shadow:0 0 0 100vmax rgba(0,0,0,.001)}
+.lod-sheet-head{position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:12px;
+  padding:14px 16px calc(14px + env(safe-area-inset-top)); border-bottom:3px double var(--rule); background:var(--paper)}
+.lod-sheet-title{font-size:24px; margin:0; flex:1}
+.lod-sheet-close{font-family:sans-serif; font-size:30px; line-height:1; width:48px; height:48px;
+  border:2px solid var(--rule); border-radius:10px; background:var(--card); color:var(--ink); cursor:pointer}
+.lod-sheet-body{padding:16px 16px calc(28px + env(safe-area-inset-bottom)); overflow-y:auto; -webkit-overflow-scrolling:touch}
+.lod-sheet-back.wide .lod-sheet-panel{width:min(1040px,100%)}
+
+/* ---- toast ---- */
+.lod-toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:1000; max-width:min(560px,94vw); display:flex; align-items:center; gap:12px;
+  background:var(--ink); color:var(--paper); padding:12px 14px; border-radius:12px; box-shadow:0 4px 18px rgba(0,0,0,.3);
+  font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-size:14.5px; line-height:1.35}
+.lod-toast.warn{background:var(--red); color:#fff}
+.lod-toast-act{font:inherit; font-weight:800; background:var(--paper); color:var(--ink); border:0; border-radius:8px; padding:8px 12px; min-height:40px; cursor:pointer}
+.lod-toast-x{margin-left:auto; background:transparent; border:0; color:inherit; font-size:22px; line-height:1; cursor:pointer; padding:0 4px}
+
+/* ---- small chips / pills reused across features ---- */
+.lod-chip{display:inline-flex; align-items:center; gap:6px; font-family:'Avenir Next','Segoe UI',Arial,sans-serif;
+  font-size:13px; font-weight:700; padding:4px 10px; border:1.5px solid var(--rule); border-radius:999px; background:var(--card)}
+
+/* honesty note reused on every position/est. surface */
+.lod-note{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-size:12.5px; color:var(--muted); line-height:1.4}
+.lod-rulewarn{font-weight:700; color:var(--red)}
+
+
+/* ===== 10-theme.css ===== */
+/* ============================================================================
+   SUNLIGHT theme (4th mode) · BIG-TEXT scale · nav buttons · Tools hub.
+   ============================================================================ */
+
+/* ---- SUNLIGHT: purpose-built max-contrast token set (opt-in, never default) ---- */
+:root[data-theme="sun"]{
+  --paper:#FFFFFF; --card:#FFFFFF; --ink:#000000; --muted:#000000;
+  --river:#0A3D5C; --river-tint:#CFE6F5; --red:#B00000; --red-tint:#FFDCD6;
+  --green:#0C4A1E; --green-tint:#DDEFD8; --buff:#EDE7D6; --rule:#000000;
+  --badge2-bg:#D8CBA6; --badge2-ink:#000; --badge3-bg:#0A3D5C; --badge3-ink:#fff;
+  --badge4-bg:#B00000; --badge4-ink:#fff; --shadow:0 1px 2px rgba(0,0,0,.35); --band:#DDEEFA;
+}
+:root[data-theme="sun"] body{font-weight:500}
+:root[data-theme="sun"] .hazard{background:#B00000; color:#fff; border:3px solid #000}
+:root[data-theme="sun"] .hazard *{color:#fff}
+:root[data-theme="sun"] .loc-tile .val{font-weight:800}
+:root[data-theme="sun"] a{color:#0A3D5C; text-decoration-thickness:2px}
+:root[data-theme="sun"] .badge{border-width:2px}
+
+/* ---- BIG TEXT: scale body-inherited prose + the few explicit small sizes ---- */
+html.fs-lg body{font-size:20px}
+html.fs-huge body{font-size:23px}
+html.fs-lg p.lead{font-size:22px}   html.fs-huge p.lead{font-size:25px}
+html.fs-lg .small, html.fs-lg .loc-tile .sub{font-size:15.5px}
+html.fs-huge .small, html.fs-huge .loc-tile .sub{font-size:17px}
+html.fs-lg .badge, html.fs-lg .milestamp{font-size:14px}
+html.fs-huge .badge, html.fs-huge .milestamp{font-size:15.5px}
+html.fs-lg .loc-tile .val{font-size:1.15em}   html.fs-huge .loc-tile .val{font-size:1.3em}
+/* never scale: the fixed-geometry strip, nav, or SVG diagram internals */
+
+/* ---- nav buttons (match the existing nav rhythm) ---- */
+.lod-navbtn{font-family:'Avenir Next','Segoe UI','Helvetica Neue',Arial,sans-serif; font-size:13px; font-weight:700;
+  background:transparent; color:var(--river); border:1.5px solid transparent; border-radius:8px;
+  padding:4px 8px; cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent}
+.lod-navbtn:hover{border-color:var(--river)}
+.lod-navbtn.tools{color:var(--muted)}
+.lod-navbtn.safety{color:#fff; background:var(--red); border-color:var(--red); font-weight:800}
+
+/* ---- tools hub ---- */
+.lod-tool-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px}
+.lod-tool-card{display:flex; gap:12px; align-items:center; text-align:left; background:var(--card); color:var(--ink);
+  border:2px solid var(--rule); border-radius:12px; padding:12px 14px; cursor:pointer; font:inherit; min-height:60px}
+.lod-tool-card:active{transform:translateY(1px)}
+.lod-tool-ico{font-size:26px; line-height:1; flex:0 0 auto}
+.lod-tool-label{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:16px}
+.lod-setrow{display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 0; border-bottom:1px solid var(--buff);
+  font-family:'Avenir Next','Segoe UI',Arial,sans-serif}
+.lod-setrow input[type=checkbox]{width:26px; height:26px}
+.lod-seg{display:flex; gap:6px; flex-wrap:wrap}
+.lod-seg .lod-btn.on, .lod-btn.on{background:var(--river); color:#fff; border-color:var(--river)}
+
+
+/* ===== 15-locator.css ===== */
+/* ============================================================================
+   LOCATOR UX styles — canyon map, sticky dock, strip extras, search, table cards.
+   ============================================================================ */
+
+/* ---- moving map ---- */
+.lod-map-wrap{margin:14px 0 6px; border:2px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--buff); position:relative}
+.lod-map-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-bottom:1.5px solid var(--rule); background:var(--card)}
+.lod-map-head b{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-size:13px; letter-spacing:.04em; text-transform:uppercase}
+#lodMap{display:block; width:100%; touch-action:manipulation; cursor:pointer}
+.lod-map-wrap .lod-note{padding:4px 10px 8px}
+.lod-map-tip{position:absolute; z-index:5; width:160px; background:var(--paper); border:2px solid var(--rule); border-radius:10px; padding:8px 10px; box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.lod-map-tip-name{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:14px}
+.lod-map-tip-btns{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.lod-map-tip-btns .lod-btn{min-height:36px; font-size:12.5px; padding:5px 8px}
+
+/* ---- sticky dock ---- */
+#lodDock{position:fixed; left:0; right:0; bottom:0; z-index:600; background:var(--card);
+  border-top:3px solid var(--rule); box-shadow:0 -3px 14px rgba(0,0,0,.16);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom)); font-family:'Avenir Next','Segoe UI',Arial,sans-serif}
+#lodDock[hidden]{display:none}
+#lodDock[data-face="info"] .lod-dock-ctrl,#lodDock[data-face="ctrl"] .lod-dock-info{display:none}
+.lod-dock-info{display:flex; gap:8px; width:100%; align-items:center; background:transparent; border:0; cursor:pointer;
+  color:var(--ink); font:inherit; padding:0; overflow-x:auto; -webkit-overflow-scrolling:touch}
+.lod-dock-chip{flex:0 0 auto; font-size:13.5px; font-weight:700; padding:6px 10px; border-radius:999px; background:var(--paper); border:1.5px solid var(--rule); white-space:nowrap}
+.lod-dock-chip.rapid{color:var(--red); border-color:var(--red)}
+.lod-dock-chip.camp{color:var(--green); border-color:var(--green)}
+#lodDock.manual .lod-dock-chip{opacity:.9}
+.lod-dock-ctrl{display:flex; align-items:center; gap:10px; justify-content:center}
+.lod-dock-ctrl .lod-btn{min-height:50px; min-width:64px; font-size:17px; flex:0 0 auto}
+.lod-dock-mile{font-weight:800; font-size:18px; min-width:96px; text-align:center; font-variant-numeric:tabular-nums}
+body{padding-bottom:64px} /* reserve room so the dock never covers footer/content */
+
+/* ---- discoverable strip ---- */
+.lod-strip-chips{display:flex; gap:6px; flex-wrap:wrap; margin:6px 0}
+.lod-strip-chips .lod-chip{cursor:pointer; min-height:40px}
+.lod-strip-legend{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin:6px 0 2px}
+#stripWrap{position:relative}
+@media(max-width:900px){
+  #stripWrap{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);
+    mask-image:linear-gradient(90deg,#000 90%,transparent)}
+}
+.lod-thumb-toggle{display:flex; gap:8px; align-items:center; margin-top:10px; color:var(--muted)}
+.lod-thumb-toggle input{width:22px; height:22px}
+
+/* bigger native slider hit-area (keep accent-color; no appearance:none) */
+#mileRange{height:44px; padding:8px 0}
+.loc-buttons button{min-height:50px; min-width:64px; font-size:17px}
+#mileNum{min-height:48px}
+#lmSelect,#fromSel,#toSel{min-height:44px; font-size:16px}
+
+/* ---- search overlay ---- */
+#lodSearch{position:fixed; inset:0; z-index:850; background:rgba(15,12,10,.5); display:flex; justify-content:center; align-items:flex-start; padding:10px}
+#lodSearch[hidden]{display:none}
+.lod-search-panel{width:min(620px,100%); background:var(--paper); border:2px solid var(--rule); border-radius:14px; margin-top:calc(8px + env(safe-area-inset-top)); overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.lod-search-bar{display:flex; gap:8px; padding:10px; border-bottom:2px solid var(--buff)}
+#lodSearchInput{flex:1; font:inherit; font-size:17px; min-height:48px; padding:8px 12px; border:2px solid var(--rule); border-radius:10px; background:var(--card); color:var(--ink)}
+#lodSearchResults{max-height:60vh; overflow-y:auto}
+.lod-search-row{display:flex; align-items:stretch; gap:6px; border-bottom:1px solid var(--buff); padding:4px 8px}
+.lod-search-row.set{padding:8px}
+.lod-search-go,.lod-search-row.set{flex:1; text-align:left; background:transparent; border:0; color:var(--ink); font:inherit; padding:10px 8px; cursor:pointer; display:flex; flex-direction:column; gap:2px; min-height:52px}
+.lod-search-set{flex:0 0 auto; width:54px; font-size:20px; background:var(--river-tint); border:0; border-radius:8px; color:var(--river); cursor:pointer}
+
+/* ---- table -> card (mobile) + row flash ---- */
+tr.lod-flash{animation:lodFlash 2.2s ease}
+@keyframes lodFlash{0%,60%{background:var(--river-tint)}100%{background:transparent}}
+@media(max-width:640px){
+  #mileTable thead,#rapidsTable thead{position:absolute; left:-9999px}
+  #mileTable tr,#rapidsTable tr{display:block; border:1.5px solid var(--rule); border-radius:8px; margin:8px 0; padding:2px 8px; background:var(--card)}
+  #mileTable td,#rapidsTable td{display:grid; grid-template-columns:36% 1fr; gap:8px; border:0; border-bottom:1px solid var(--buff); padding:6px 2px}
+  #mileTable td:last-child,#rapidsTable td:last-child{border-bottom:0}
+  #mileTable td::before,#rapidsTable td::before{content:attr(data-label); font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:700; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+  #mileTable tr.now-row{border-left:5px solid var(--red)}
+  #mileTable tr.camp-row{border-left:5px solid var(--green)}
+}
+
+
+/* ===== 20-gps.css ===== */
+/* ---- GPS-live + coordinate card (used in Safety panel) ---- */
+.lod-gps-extras{display:flex; flex-direction:column; gap:4px; margin:8px 0 2px}
+#paceTile .val{color:var(--river)}
+.lod-coord-card{border:2px solid var(--rule); border-radius:12px; overflow:hidden; background:var(--card)}
+.lod-coord-state{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:13px; padding:8px 12px; letter-spacing:.03em}
+.lod-coord-state.live{background:var(--green-tint); color:var(--green)}
+.lod-coord-state.stale{background:var(--red); color:#fff; font-size:15px; line-height:1.35}
+.lod-coord-state.manual{background:var(--buff); color:var(--ink)}
+.lod-coord-row{display:flex; align-items:center; gap:10px; padding:9px 12px; border-top:1px solid var(--buff)}
+.lod-coord-lab{flex:0 0 88px; font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:700}
+.lod-coord-val{flex:1; font-family:'SF Mono','Menlo','Consolas',monospace; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; word-break:break-word}
+.lod-coord-row.hero .lod-coord-val{font-size:20px}
+.lod-coord-copy{min-height:40px; padding:6px 10px; font-size:13px}
+.lod-export-ta{width:100%; min-height:240px; font-family:monospace; font-size:12px; border:2px solid var(--rule); border-radius:8px; padding:8px}
+
+
+/* ===== 25-safety.css ===== */
+/* ---- Safety panel + proximity alerts ---- */
+.lod-safety-fab{position:fixed; left:12px; bottom:calc(74px + env(safe-area-inset-bottom)); z-index:620;
+  display:flex; flex-direction:column; align-items:center; gap:1px; width:60px; height:60px; border-radius:50%;
+  background:var(--red); color:#fff; border:3px solid #fff; box-shadow:0 3px 12px rgba(0,0,0,.35); cursor:pointer;
+  font-family:'Avenir Next','Segoe UI',Arial,sans-serif}
+.lod-safety-fab .ico{font-size:22px; line-height:1}
+.lod-safety-fab .lbl{font-size:8.5px; font-weight:800; letter-spacing:.04em}
+.lod-sheet-back.safety .lod-sheet-title{color:var(--red)}
+
+.lod-sos-warn{background:var(--red); color:#fff; font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:700;
+  font-size:15px; line-height:1.4; padding:14px; border-radius:12px; margin-bottom:14px}
+.lod-dispatch{border:2px solid var(--rule); border-radius:12px; padding:10px 12px; margin:6px 0 12px; background:var(--card)}
+.lod-dispatch-num{display:block; font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:30px; color:var(--red); text-decoration:none; margin:4px 0}
+.lod-say{font-family:monospace; font-weight:700}
+.lod-help-row{display:flex; gap:12px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--buff)}
+.lod-help-dist{flex:0 0 118px; font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:13px; color:var(--river)}
+.lod-fatal-card{display:block; text-decoration:none; margin:8px 0; border-radius:10px}
+.lod-fatal-move{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:16px; margin:3px 0}
+#fatalCard{margin:8px 0}
+.lod-sos-actions,.lod-signal-btns{display:flex; gap:10px; flex-wrap:wrap; margin:14px 0}
+.lod-sos-actions .lod-btn,.lod-signal-btns .lod-btn{flex:1; min-height:52px}
+.lod-evac{width:100%; font:inherit; font-size:15px; border:2px solid var(--rule); border-radius:10px; padding:8px; background:var(--card); color:var(--ink)}
+.lod-memjog{background:var(--buff); border:2px solid var(--rule); border-radius:10px; padding:10px 12px; font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:700; font-size:13.5px; line-height:1.4; margin-bottom:12px}
+.lod-sig{display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--buff)}
+.lod-sig b{flex:0 0 128px; color:var(--red)}
+
+.lod-strobe{position:fixed; inset:0; z-index:1200; background:#000}
+#lodHazBanner{position:fixed; left:8px; right:8px; top:calc(8px + env(safe-area-inset-top)); z-index:700;
+  background:var(--red); color:#fff; border:3px solid #fff; border-radius:12px; padding:12px 40px 12px 14px;
+  box-shadow:0 4px 16px rgba(0,0,0,.4); font-family:'Avenir Next','Segoe UI',Arial,sans-serif}
+#lodHazBanner[hidden]{display:none}
+#lodHazBanner.strong{animation:lodPulse 1s ease infinite}
+@keyframes lodPulse{50%{box-shadow:0 0 0 4px rgba(255,255,255,.5),0 4px 16px rgba(0,0,0,.4)}}
+.lod-haz-main{font-weight:800; font-size:18px}
+.lod-haz-sub{font-weight:700; font-size:15px; margin-top:2px}
+.lod-haz-note{font-size:11.5px; opacity:.92; margin-top:5px; line-height:1.35}
+.lod-haz-x{position:absolute; top:6px; right:8px; background:transparent; border:0; color:#fff; font-size:26px; line-height:1; cursor:pointer}
+@media (prefers-reduced-motion: reduce){#lodHazBanner.strong{animation:none}}
+
+
+/* ===== 30-ia.css ===== */
+/* ---- Today bar, badges, scrollspy, Day-Focus ---- */
+#lodTodayBar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--river-tint); color:var(--ink);
+  padding:8px 14px; border-bottom:2px solid var(--river); font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-size:14px; font-weight:600}
+#lodTodayBar .lod-btn{min-height:38px; padding:6px 10px}
+.lod-today-x{margin-left:auto; background:transparent; border:0; font-size:22px; line-height:1; cursor:pointer; color:var(--muted)}
+.lod-today-badge{display:inline-block; font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-size:12px; font-weight:800;
+  letter-spacing:.08em; background:var(--red); color:#fff; padding:2px 8px; border-radius:6px; vertical-align:middle; margin-left:10px}
+nav.topnav a.lod-today-nav{box-shadow:inset 0 -3px 0 var(--red)}
+nav.topnav a.lod-active{background:var(--buff); box-shadow:inset 0 -3px 0 var(--river)}
+
+/* Day-Focus */
+body.lod-focus section.day:not(.lod-focused){display:none}
+.lod-focus-card{border:2px solid var(--river); border-radius:12px; padding:12px 14px; margin:6px 0 16px; background:var(--river-tint)}
+.lod-focus-head{display:flex; flex-direction:column; gap:2px; margin-bottom:8px}
+.lod-focus-head b{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-size:16px; letter-spacing:.04em}
+.lod-focus-rapids{display:flex; flex-direction:column; gap:6px}
+.lod-focus-rap{display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:7px 10px}
+.lod-focus-rap b{flex:0 0 auto}
+
+
+/* ===== 40-pwa.css ===== */
+/* ---- offline badge ---- */
+.lod-offchip{display:inline-flex; align-items:center; gap:6px; font-family:'Avenir Next','Segoe UI',Arial,sans-serif;
+  font-size:12px; font-weight:700; border:1.5px solid var(--rule); border-radius:999px; padding:3px 10px; background:var(--card); color:var(--ink); cursor:pointer; white-space:nowrap}
+.lod-offchip .dot{width:9px; height:9px; border-radius:50%; background:var(--muted)}
+.lod-offchip[data-state="green"] .dot{background:var(--green)}
+.lod-offchip[data-state="green"]{border-color:var(--green); color:var(--green)}
+.lod-offchip[data-state="amber"] .dot{background:#C98A00}
+.lod-offchip[data-state="red"] .dot{background:var(--red)}
+.lod-offchip[data-state="red"]{border-color:var(--red); color:var(--red)}
+.lod-offchip[data-state="file"] .dot{background:var(--muted)}
+.lod-ok{color:var(--green); font-weight:700}
+.lod-bad{color:var(--red); font-weight:700}
+
+
+/* ===== 50-trip.css ===== */
+/* ---- Trip interactivity: journal, marks, checklists, roster, editor ---- */
+.lod-ran{margin-left:auto; font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:12px;
+  border:1.5px solid var(--muted); color:var(--muted); background:var(--card); border-radius:999px; padding:4px 10px; min-height:34px; cursor:pointer}
+.lod-ran.on{background:var(--green); border-color:var(--green); color:#fff}
+.rapid-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.lod-tally{display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:var(--buff); border:1.5px solid var(--rule); border-radius:10px; padding:8px 12px; margin:8px 0 14px}
+.lod-tally .t{font-weight:700}
+.lod-tally .lod-note{flex-basis:100%; margin:0}
+
+.lod-journal-input,.lod-journal-list{width:100%}
+.lod-journal-input{font:inherit; font-size:15px; border:2px solid var(--rule); border-radius:10px; padding:8px; background:var(--card); color:var(--ink)}
+.lod-journal-add{display:flex; gap:8px; align-items:center; margin:8px 0; flex-wrap:wrap}
+.lod-journal-day{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:13px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin:12px 0 4px; border-bottom:1px solid var(--buff)}
+.lod-journal-entry{border-left:3px solid var(--river); padding:6px 0 6px 10px; margin:6px 0}
+.lod-journal-text{white-space:pre-wrap; margin:2px 0}
+.lod-journal-btns{display:flex; gap:8px}
+.lod-journal-btns .lod-btn{min-height:34px; font-size:12px; padding:4px 8px}
+.lod-journal-photo{max-width:180px; border:2px solid var(--rule); border-radius:8px; margin-top:6px}
+
+.lod-check{list-style:none; padding:0}
+.lod-check li{margin:0}
+.lod-check li label{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--buff); cursor:pointer}
+.lod-check input[type=checkbox]{width:26px; height:26px; flex:0 0 auto}
+.lod-assignee{margin-left:auto; width:110px; font:inherit; font-size:14px; border:1.5px solid var(--rule); border-radius:8px; padding:4px 8px; min-height:38px}
+.lod-chore-day{border:1.5px solid var(--rule); border-radius:10px; padding:6px 12px; margin:8px 0}
+.lod-chore-day summary{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:700; cursor:pointer; padding:6px 0}
+
+.lod-count-prompt{background:var(--red); color:#fff; font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:16px; padding:12px; border-radius:10px; margin-bottom:12px}
+.lod-roster-row{display:flex; gap:8px; align-items:center; margin:6px 0}
+.lod-roster-row input[type=text]{flex:1; font:inherit; min-height:44px; border:2px solid var(--rule); border-radius:8px; padding:6px 10px; background:var(--card); color:var(--ink)}
+.lod-roster-row select{min-height:44px; font:inherit}
+
+.lod-ed-row{display:flex; gap:6px; align-items:center; margin:4px 0; flex-wrap:wrap}
+.lod-ed-num{width:74px; font:inherit; min-height:40px; border:1.5px solid var(--rule); border-radius:6px; padding:4px 6px; background:var(--card); color:var(--ink)}
+.lod-ed-txt{flex:1; min-width:110px; font:inherit; min-height:40px; border:1.5px solid var(--rule); border-radius:6px; padding:4px 8px; background:var(--card); color:var(--ink)}
+
+
+/* ===== 60-bonus.css ===== */
+/* ---- Bonus: sky & tiki ---- */
+.lod-sky-count{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:20px; color:var(--river); margin-bottom:10px}
+.lod-sky-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px}
+.lod-sky-cell{border:1.5px solid var(--rule); border-radius:10px; padding:8px 10px; background:var(--card)}
+.lod-sky-val{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:17px}
+.lod-sky-line{margin-top:14px}
+
+.lod-tiki-count{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:18px; color:var(--red); margin-bottom:10px}
+.lod-drink{border:2px solid var(--rule); border-radius:12px; padding:12px 14px; margin-top:10px; background:linear-gradient(135deg,var(--red-tint),var(--river-tint))}
+.lod-drink-name{font-family:Georgia,serif; font-size:22px; font-weight:700}
+.lod-drink .lod-chip{margin:4px 0}
+
+/* Tiki party skin (opt-in / easter egg) */
+body.lod-tiki header.masthead{background:linear-gradient(120deg,#ff9a3c22,#ff5e6222,#14587f22); background-size:300% 300%; animation:lodTiki 14s ease infinite}
+@keyframes lodTiki{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+body.lod-tiki .masthead h1::after{content:' 🌺'}
+body.lod-tiki nav.topnav a[href="#tiki"]{background:var(--red); color:#fff; border-radius:6px}
+@media (prefers-reduced-motion: reduce){body.lod-tiki header.masthead{animation:none}}
+
+
+/* ===== 70-game.css ===== */
+/* ---- Rapid Runner game ---- */
+#lodGame{position:fixed; inset:0; z-index:1100; background:#0d1013; display:flex; flex-direction:column; color:#fff}
+#lodGame[hidden]{display:none}
+#lodGameBar{display:flex; align-items:center; gap:10px; padding:calc(8px + env(safe-area-inset-top)) 12px 8px; background:#000; flex-wrap:wrap}
+.lod-game-brand{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; font-size:16px}
+#lodGameBar .lod-note{margin-right:auto}
+#lodGameHud{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:8px 12px; background:#161a1f; font-family:'Avenir Next','Segoe UI',Arial,sans-serif}
+#lodGameHud b{font-size:16px}
+.lod-game-move{font-size:13px; color:#ffd27f; margin-top:2px; max-width:70vw}
+#lodGameCanvas{flex:1; display:block; margin:0 auto; touch-action:none}
+#lodGameCtrl{display:flex; gap:14px; padding:10px 12px calc(12px + env(safe-area-inset-bottom)); justify-content:center; background:#000}
+.lod-game-arrow{flex:1; max-width:220px; min-height:72px; font-size:34px; background:#232a31; color:#fff; border:2px solid #3a444d; border-radius:16px; cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none}
+.lod-game-arrow:active{background:#3a444d}
+
+.lod-game-msg{flex:1; overflow-y:auto; padding:18px; -webkit-overflow-scrolling:touch}
+.lod-game-msg.menu{background:#0d1013}
+.lod-game-msg.won{background:linear-gradient(160deg,#0d1013,#123021)}
+.lod-game-msg.lost{background:linear-gradient(160deg,#0d1013,#301212)}
+.lod-game-title{font-family:Georgia,serif; font-size:28px; margin:0 0 6px}
+.lod-game-title.bad{color:#ff8a7a}
+.lod-game-lede{color:#c7cdd3; font-size:14px; line-height:1.5; max-width:640px}
+.lod-game-dayhd{font-family:'Avenir Next','Segoe UI',Arial,sans-serif; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:12px; color:#8fb8dc; margin:16px 0 6px}
+.lod-game-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+.lod-game-card{text-align:left; background:#161a1f; border:2px solid #2a333c; border-radius:12px; padding:12px; color:#fff; cursor:pointer; min-height:78px}
+.lod-game-card:active{transform:translateY(1px)}
+.lod-game-cardname{font-family:Georgia,serif; font-size:17px; font-weight:700}
+.lod-game-card .lod-note{color:#9aa4ad}
+.lod-game-stars{color:#ffcf5a; letter-spacing:2px; margin-top:4px}
+.lod-game-menubtns{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+.lod-game-msg .lod-note{color:#aab3bb}
+.lod-game-msg .lod-rulewarn{color:#ff9a8a}
+
+</style>
+
 <header class="masthead">
   <div class="wrap">
     <div class="kicker">Green River · Dinosaur National Monument</div>
@@ -1177,7 +1545,11 @@ function drawStrip(cur){
     s+=`<line x1="${bx}" y1="${y-(five?9:5)}" x2="${bx}" y2="${y+(five?9:5)}" stroke="var(--ink)" stroke-width="${five?1.6:0.8}"/>`;
     if(five) s+=`<text x="${bx}" y="${y+26}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">${m}</text>`; }
   sorted.filter(l=>l.type==='rapid').forEach(l=>{ const bx=X(l.mi);   /* rapids point up from BELOW the bar; camps sit above — no marker collisions */
-    s+=`<path d="M${bx-4.5},${y+18} L${bx},${y+10} L${bx+4.5},${y+18}" fill="none" stroke="var(--red)" stroke-width="2.4"/>`; });
+    s+=(function(){var c=(l.cls||''),isIV=/IV/.test(c),isIII=/III/.test(c);
+      if(isIV) return `<path d="M${bx-6.5},${y+21} L${bx},${y+9} L${bx+6.5},${y+21} Z" fill="var(--red)"/><circle cx="${bx}" cy="${y+15}" r="9" fill="none" stroke="var(--red)" stroke-width="1.6"/><text x="${bx}" y="${y+34}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--red)">IV</text>`;
+      if(isIII) return `<path d="M${bx-5.5},${y+19} L${bx},${y+10} L${bx+5.5},${y+19} Z" fill="var(--red)"/>`;
+      return `<path d="M${bx-4.5},${y+18} L${bx},${y+11} L${bx+4.5},${y+18}" fill="none" stroke="var(--red)" stroke-width="2.2"/>`;
+    })(); });
   sorted.filter(l=>l.type==='camp').forEach((l,i)=>{ const bx=X(l.mi); const nm=['W&C','LIMESTONE','SEACLIFF','BIG ISLAND'][i]||'';
     s+=`<path d="M${bx-7},${y-12} L${bx},${y-25} L${bx+7},${y-12} Z" fill="var(--green)"/>
         <text x="${bx}" y="${y-31}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--green)">${nm.replace('&','&amp;')}${i===3?' ★':''}</text>`; });
@@ -1263,7 +1635,7 @@ const RIVER=[[40.72493,-108.88914,0.0],[40.7244,-108.88938,0.04],[40.72279,-108.
   const status=(msg,warn)=>{ $('gpsStatus').textContent=msg; $('gpsStatus').classList.toggle('warn',!!warn); };
   const KEY='lodore-lastfix';
   const lastFix=()=>{ try{ const j=JSON.parse(localStorage.getItem(KEY)); if(j && Date.now()-j.ts<6*3600e3) return j; }catch(e){} return null; };
-  const saveFix=m=>{ try{ localStorage.setItem(KEY, JSON.stringify({mile:m, ts:Date.now()})); }catch(e){} };
+  const saveFix=(m,extra)=>{ try{ const _o=Object.assign({mile:m, ts:Date.now()}, extra||{}); localStorage.setItem(KEY, JSON.stringify(_o)); }catch(e){} };
 
   function snap(lat,lng,acc){
     const KX=111319.9*Math.cos(lat*Math.PI/180), KY=111132.9;
@@ -1297,7 +1669,7 @@ const RIVER=[[40.72493,-108.88914,0.0],[40.7244,-108.88938,0.04],[40.72279,-108.
       status(`GPS puts you ~${dm>=1000?(dm/1000).toFixed(1)+' km':dm+' m'} from the river — rim overlook or bad fix. Position not updated.`, true);
       return;
     }
-    setMile(r.mile); saveFix(r.mile);
+    var _fm=(window.__lodoreFilter?window.__lodoreFilter(r,pos):r.mile); setMile(_fm); saveFix(r.mile,{lat:lat,lng:lng,acc:acc}); if(window.__onLodoreFix){try{window.__onLodoreFix(pos,r,_fm);}catch(_e){}}
     let s=`GPS: mile ${r.mile.toFixed(1)} · fix ±${Math.round(acc)} m · ${dm} m off centerline`;
     if(acc>150) s+=' · canyon walls — weak fix';
     status(s, acc>150);
@@ -1340,4 +1712,2439 @@ if('serviceWorker' in navigator && (location.protocol==='https:'||['localhost','
 setMile(0);
 </script>
 
+<script id="lodore-enhance-js">
+/* ===== 00-core.js ===== */
+/* ============================================================================
+   LODORE ENHANCE — core namespace, shared utilities, event bus, modal sheet.
+   Everything here is 100% offline: pure JS over the already-inline globals
+   (RIVER, LM, DAYS, RAPID_ROWS, DIAGRAMS, setMile, drawStrip, fmt, dayOf, $).
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD = window.LOD || {};
+
+  /* ---- tiny DOM ---- */
+  var byId = function (id) { return document.getElementById(id); };
+  LOD.$ = byId;
+  LOD.qs = function (sel, root) { return (root || document).querySelector(sel); };
+  LOD.qsa = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  // el('div', {class:'x', onclick:fn, dataset:{k:v}, text:'…' | html:'…', style:{}}, [children])
+  LOD.el = function (tag, attrs, kids) {
+    var n = document.createElement(tag);
+    attrs = attrs || {};
+    for (var k in attrs) {
+      if (!attrs.hasOwnProperty(k)) continue;
+      var v = attrs[k];
+      if (v == null) continue;
+      if (k === 'class' || k === 'className') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k === 'html') n.innerHTML = v;
+      else if (k === 'dataset') { for (var d in v) if (v.hasOwnProperty(d)) n.dataset[d] = v[d]; }
+      else if (k === 'style' && typeof v === 'object') { for (var s in v) if (v.hasOwnProperty(s)) n.style[s] = v[s]; }
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') n.addEventListener(k.slice(2), v);
+      else if (v === true) n.setAttribute(k, '');
+      else if (v !== false) n.setAttribute(k, v);
+    }
+    if (kids != null) (Array.isArray(kids) ? kids : [kids]).forEach(function (c) {
+      if (c == null) return;
+      n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return n;
+  };
+  LOD.frag = function (nodes) { var f = document.createDocumentFragment(); nodes.forEach(function (n) { if (n) f.appendChild(typeof n === 'string' ? document.createTextNode(n) : n); }); return f; };
+
+  /* ---- safe persistent storage (localStorage, may throw/evict on iOS) ---- */
+  LOD.store = {
+    get: function (k, dflt) { try { var v = localStorage.getItem(k); return v == null ? dflt : v; } catch (e) { return dflt; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    remove: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
+    getJSON: function (k, dflt) { try { var v = localStorage.getItem(k); return v == null ? dflt : JSON.parse(v); } catch (e) { return dflt; } },
+    setJSON: function (k, o) { try { localStorage.setItem(k, JSON.stringify(o)); return true; } catch (e) { return false; } }
+  };
+
+  /* ---- misc environment ---- */
+  LOD.reducedMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  LOD.isStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  LOD.isFileProto = location.protocol === 'file:';
+  LOD.isIOS = /iP(hone|ad|od)/.test(navigator.platform || '') ||
+    (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1) || /iP(hone|ad|od)/.test(navigator.userAgent);
+  LOD.hasGPS = ('geolocation' in navigator) && window.isSecureContext && location.protocol !== 'file:';
+
+  LOD.haptic = function (pattern) {
+    if (LOD.store.get('lodore-haptics', '1') === '0') return;
+    if (typeof navigator.vibrate === 'function') { try { navigator.vibrate(pattern); } catch (e) {} }
+  };
+
+  /* ---- geo helpers (reuse the exact equirectangular frame snap() uses) ---- */
+  var KX0 = 111319.9, KY = 111132.9;
+  // river mile -> {lat,lng} interpolated along the RIVER centerline (inverse of snap's mile interp)
+  LOD.mileToLatLng = function (mi) {
+    var R = RIVER; if (!R || !R.length) return null;
+    if (mi <= R[0][2]) return { lat: R[0][0], lng: R[0][1] };
+    if (mi >= R[R.length - 1][2]) return { lat: R[R.length - 1][0], lng: R[R.length - 1][1] };
+    for (var i = 1; i < R.length; i++) {
+      if (mi <= R[i][2]) {
+        var a = R[i - 1], b = R[i], span = (b[2] - a[2]) || 1e-9, t = (mi - a[2]) / span;
+        return { lat: a[0] + (b[0] - a[0]) * t, lng: a[1] + (b[1] - a[1]) * t };
+      }
+    }
+    return { lat: R[R.length - 1][0], lng: R[R.length - 1][1] };
+  };
+  // downstream tangent at a mile -> compass bearing (deg, 0=N cw) using the local meters frame
+  LOD.tangent = function (mi) {
+    var R = RIVER; if (!R || R.length < 2) return null;
+    var idx = 1;
+    for (var i = 1; i < R.length; i++) { if (mi <= R[i][2]) { idx = i; break; } idx = i; }
+    var a = R[idx - 1], b = R[idx];
+    var lat = (a[0] + b[0]) / 2, KXX = KX0 * Math.cos(lat * Math.PI / 180);
+    var dx = (b[1] - a[1]) * KXX, dy = (b[0] - a[0]) * KY; // east, north (meters)
+    var deg = (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360;
+    return { deg: deg, dx: dx, dy: dy, compass: LOD.compass16(deg) };
+  };
+  LOD.compass16 = function (deg) {
+    return ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(deg / 22.5) % 16];
+  };
+  // WGS84 lat/lng -> UTM (this trip is entirely in zone 12N)
+  LOD.ll2utm = function (lat, lng) {
+    var a = 6378137.0, f = 1 / 298.257223563, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+    var zone = 12, lon0 = (zone * 6 - 183) * Math.PI / 180;
+    var p = lat * Math.PI / 180, l = lng * Math.PI / 180;
+    var N = a / Math.sqrt(1 - e2 * Math.sin(p) * Math.sin(p));
+    var T = Math.tan(p) * Math.tan(p), C = ep2 * Math.cos(p) * Math.cos(p), A = Math.cos(p) * (l - lon0);
+    var M = a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 * e2 * e2 / 256) * p
+      - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 * e2 * e2 / 1024) * Math.sin(2 * p)
+      + (15 * e2 * e2 / 256 + 45 * e2 * e2 * e2 / 1024) * Math.sin(4 * p)
+      - (35 * e2 * e2 * e2 / 3072) * Math.sin(6 * p));
+    var easting = k0 * N * (A + (1 - T + C) * A * A * A / 6
+      + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * Math.pow(A, 5) / 120) + 500000.0;
+    var northing = k0 * (M + N * Math.tan(p) * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * Math.pow(A, 4) / 24
+      + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * Math.pow(A, 6) / 720));
+    if (lat < 0) northing += 10000000.0;
+    return { zone: '12' + (lat >= 0 ? 'N' : 'S'), e: Math.round(easting), n: Math.round(northing) };
+  };
+  LOD.toDDM = function (lat, lng) {
+    function d(v, pos, neg) {
+      var h = v >= 0 ? pos : neg, av = Math.abs(v), deg = Math.floor(av), min = (av - deg) * 60;
+      return deg + '° ' + min.toFixed(3) + "' " + h;
+    }
+    return { lat: d(lat, 'N', 'S'), lng: d(lng, 'E', 'W') };
+  };
+  // read persisted last GPS fix directly (works even in file:// where the GPS IIFE never ran)
+  LOD.lastFix = function () { return LOD.store.getJSON('lodore-lastfix', null); };
+
+  /* ---- event bus: mile changes + GPS fixes + smoothing filter ---- */
+  LOD._mileSubs = [];
+  LOD._fixSubs = [];
+  LOD.onMile = function (fn) { LOD._mileSubs.push(fn); };
+  LOD.onFix = function (fn) { LOD._fixSubs.push(fn); };
+  LOD.curMile = function () { var v = parseFloat((byId('mileNum') || {}).value); return isNaN(v) ? 0 : v; };
+  LOD.followActive = function () { var b = byId('followBtn'); return !!b && b.getAttribute('aria-pressed') === 'true'; };
+
+  // GPS fix bridge (the transformed onFix calls window.__onLodoreFix(pos, snapResult, filteredMile))
+  window.__onLodoreFix = function (pos, r, fm) {
+    LOD._fixSubs.forEach(function (fn) { try { fn(pos, r, fm); } catch (e) {} });
+  };
+  // smoothing filter bridge (returns the mile to feed setMile); modules set LOD._filter
+  window.__lodoreFilter = function (r, pos) {
+    return LOD._filter ? LOD._filter(r, pos) : r.mile;
+  };
+
+  // wrap the global setMile so add-ons react to EVERY position change (manual, slider, landmark, GPS)
+  LOD.wrapSetMile = function () {
+    if (LOD._wrapped || typeof window.setMile !== 'function') return;
+    var orig = window.setMile;
+    window.setMile = function (m, fromSelect) {
+      orig(m, fromSelect);
+      var mm = LOD.curMile();
+      LOD._mileSubs.forEach(function (fn) { try { fn(mm, fromSelect); } catch (e) {} });
+    };
+    LOD._wrapped = true;
+  };
+
+  /* ---- modal sheet (used by Safety, Game, Journal, Sky, Tiki, Offline, Data editor) ---- */
+  LOD.openSheet = function (opts) {
+    opts = opts || {};
+    LOD.closeSheet();
+    var closeBtn = LOD.el('button', { class: 'lod-sheet-close', 'aria-label': 'Close', title: 'Close', onclick: LOD.closeSheet, html: '&times;' });
+    var head = LOD.el('div', { class: 'lod-sheet-head' }, [
+      LOD.el('h2', { class: 'lod-sheet-title' }, opts.title || ''), closeBtn ]);
+    var body = LOD.el('div', { class: 'lod-sheet-body' }, opts.content ? [opts.content] : []);
+    var panel = LOD.el('div', { class: 'lod-sheet-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title || 'Panel' }, [head, body]);
+    var back = LOD.el('div', { class: 'lod-sheet-back' + (opts.variant ? ' ' + opts.variant : '') }, [panel]);
+    back.addEventListener('click', function (e) { if (e.target === back) LOD.closeSheet(); });
+    document.body.appendChild(back);
+    LOD._sheet = back; LOD._sheetOnClose = opts.onClose;
+    LOD._sheetPrevFocus = document.activeElement;
+    document.body.style.overflow = 'hidden';
+    (opts.focus || closeBtn).focus && (opts.focus || closeBtn).focus();
+    document.addEventListener('keydown', LOD._sheetKey);
+    return { back: back, body: body, panel: panel, head: head };
+  };
+  LOD._sheetKey = function (e) { if (e.key === 'Escape') LOD.closeSheet(); };
+  LOD.closeSheet = function () {
+    if (!LOD._sheet) return;
+    var oc = LOD._sheetOnClose; var back = LOD._sheet;
+    document.removeEventListener('keydown', LOD._sheetKey);
+    if (back.parentNode) back.parentNode.removeChild(back);
+    LOD._sheet = null; LOD._sheetOnClose = null;
+    document.body.style.overflow = '';
+    try { LOD._sheetPrevFocus && LOD._sheetPrevFocus.focus(); } catch (e) {}
+    if (typeof oc === 'function') { try { oc(); } catch (e) {} }
+  };
+
+  /* toast (bottom, non-blocking) */
+  LOD.toast = function (msg, opts) {
+    opts = opts || {};
+    var t = LOD.el('div', { class: 'lod-toast' + (opts.warn ? ' warn' : ''), role: 'status' }, [
+      LOD.el('span', {}, msg),
+      opts.action ? LOD.el('button', { class: 'lod-toast-act', onclick: function () { opts.action(); if (t.parentNode) t.parentNode.removeChild(t); } }, opts.actionLabel || 'OK') : null,
+      LOD.el('button', { class: 'lod-toast-x', 'aria-label': 'Dismiss', onclick: function () { if (t.parentNode) t.parentNode.removeChild(t); }, html: '&times;' })
+    ]);
+    document.body.appendChild(t);
+    if (opts.timeout !== 0) setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, opts.timeout || 8000);
+    return t;
+  };
+
+  /* ---- init runner ---- */
+  LOD.inits = [];
+  LOD.ready = function (fn) { LOD.inits.push(fn); };
+  LOD.runInits = function () {
+    LOD.wrapSetMile();
+    LOD.inits.forEach(function (fn) { try { fn(); } catch (e) { if (window.console) console.warn('[LOD init]', e); } });
+    // repaint once through the wrapped setMile so mirrors (minibar, map, tiles) populate
+    try { window.setMile(LOD.curMile()); } catch (e) {}
+  };
+})();
+
+
+/* ===== 05-data.js ===== */
+/* ============================================================================
+   LODORE ENHANCE — structured data (single source of truth for the add-ons).
+   Fatal-hazard flags, dispatch numbers, nearest-help router, and the
+   Rapid-Runner game levels (obstacles ported from the real diagram geometry).
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+  var D = LOD.DATA = {};
+
+  /* Fatal features, single-sourced by day-page anchor (surfaced in tiles + Safety panel + game). */
+  D.FATAL = {
+    'r-upperdisaster': { rapid: 'Upper Disaster Falls', hazard: 'UNDERCUT right cliff — stay LEFT', why: 'The undercut wall pins a swimmer or boat underwater. Fatalities here. Do not get pushed right.' },
+    'r-lowerdisaster': { rapid: 'Lower Disaster Falls', hazard: 'LEFT channel only — undercuts RIGHT', why: 'The right channel holds undercut rocks. Read the water from Upper all the way through and stay left.' },
+    'r-triplet': { rapid: 'Triplet Falls', hazard: 'Birth Canal sieve RIGHT — work LEFT', why: 'A sieve strains the current through a rock slot; a body does not pass. The main current pushes at it — set the left move early.' },
+    'r-hells': { rapid: "Hell's Half Mile", hazard: 'Pass LEFT of Lucifer', why: 'Lucifer is a mid-river pour-over that snatches boats (pinned an OARS boat 3 hours at 1,800 cfs). Prefer left of it.' }
+  };
+
+  /* 911 routing SPLITS at Echo Park (mile 19). One definition, rendered in Safety panel + Rules. */
+  D.DISPATCH = {
+    boundary: 19, boundaryName: 'Echo Park (mile 19)',
+    above: { name: 'Craig, CO dispatch', tel: '+19708246501', label: '(970) 824-6501', say: 'nine seven zero · eight two four · six five zero one' },
+    below: { name: 'Vernal, UT dispatch', tel: '+14357894222', label: '(435) 789-4222', say: 'four three five · seven eight nine · four two two two' }
+  };
+
+  /* Fixed help / egress points, by mile. Each honestly labelled — a ramp is not a rescue. */
+  D.HELP = [
+    { mile: 0.0, name: 'Lodore boat ramp / ranger station', what: 'Put-in ramp — not a staffed rescue.' },
+    { mile: 19.0, name: 'Echo Park ranger-station radio', what: 'Emergency radio bolted to the south exterior wall — a radio, may be UNSTAFFED, not a person.' },
+    { mile: 35.0, name: 'Rainbow Park ramp / road access', what: 'Boat ramp & road — a road, NOT guaranteed help or vehicles.' },
+    { mile: 43.3, name: 'Split Mountain take-out ramp', what: 'Take-out ramp — not a staffed rescue.' }
+  ];
+
+  /* parse a DAYS[].date like "Sun Aug 2" into a local Date in the trip year (2026). */
+  D.TRIP_YEAR = 2026;
+  var MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+  D.parseTripDate = function (str) {
+    var m = /([A-Z][a-z]{2})\s+(\d{1,2})/.exec(str || '');
+    if (!m || !(m[1] in MON)) return null;
+    return new Date(D.TRIP_YEAR, MON[m[1]], +m[2]);
+  };
+  D.MDT_OFFSET = -6; // Mountain Daylight Time, UTC-6 (trip is August)
+
+  /* ==========================================================================
+     RAPID-RUNNER game levels. Coordinates share the diagram space (300 wide,
+     flow top->bottom). Obstacles ported from the actual DIAGRAMS geometry so
+     each level is faithful to the real rapid. Types:
+       rock  — glancing hazard (bump: slows + knocks you off line)
+       wave  — wave train (bounce/light push, harmless)
+       boil  — swirling water (light random push)
+       hole/sieve/undercut/wall — CAPSIZE if struck (the real killers)
+     line — the recommended run (faint guide; hugging it scores "clean").
+     move — the one-line beta shown at the top of the level.
+     ========================================================================== */
+  D.GAME_ORDER = ['winnies','upperdisaster','lowerdisaster','harp','triplet','hells',
+    'wildmountain','whirlpool','damsite','seacliff','greasypliers','entranceexam',
+    'moonshine','sob','schoolboy','schoolgirl','inglesby'];
+
+  D.GAME = {
+    winnies: { name: "Winnie's Rapid", cls: 'II+/III', mi: 3.0, anchor: 'r-winnies', w: 300, h: 430, start: 150,
+      move: "Run RIGHT of Winnie's Rock. Watch the shallow entry rocks on the right.",
+      obst: [
+        { t: 'rock', x: 128, y: 205, rx: 26, ry: 20, name: "Winnie's Rock" },
+        { t: 'rock', x: 196, y: 120, rx: 8, ry: 6 }, { t: 'rock', x: 184, y: 96, rx: 7, ry: 5 },
+        { t: 'wave', x: 160, y: 280 } ],
+      line: [[150,52],[158,110],[170,170],[172,215],[164,280],[156,380]] },
+
+    upperdisaster: { name: 'Upper Disaster Falls', cls: 'III+', mi: 6.4, anchor: 'r-upperdisaster', w: 300, h: 430, start: 188, scout: 'L',
+      move: 'Center drop, rock-dodge, then AVOID the undercut right cliff. Stay left.',
+      obst: [
+        { t: 'undercut', x: 214, y: 225, rx: 26, ry: 78, name: 'UNDERCUT CLIFF' },
+        { t: 'rock', x: 120, y: 205, rx: 9, ry: 7 }, { t: 'rock', x: 158, y: 235, rx: 8, ry: 6 },
+        { t: 'rock', x: 104, y: 262, rx: 8, ry: 6 }, { t: 'rock', x: 150, y: 300, rx: 7, ry: 5 },
+        { t: 'wave', x: 132, y: 330 } ],
+      line: [[188,52],[168,100],[150,150],[132,205],[134,245],[122,290],[130,340],[138,392]] },
+
+    lowerdisaster: { name: 'Lower Disaster Falls', cls: 'III+', mi: 7.0, anchor: 'r-lowerdisaster', w: 300, h: 430, start: 150, scout: 'L',
+      move: 'Stay in the LEFT channel the whole way — undercut rocks in the right channel.',
+      obst: [
+        { t: 'wall', x: 188, y: 215, rx: 22, ry: 70, name: 'island / bar' },
+        { t: 'undercut', x: 206, y: 220, rx: 14, ry: 66, name: 'UNDERCUT RIGHT' },
+        { t: 'rock', x: 120, y: 180, rx: 8, ry: 6 }, { t: 'rock', x: 136, y: 250, rx: 7, ry: 5 },
+        { t: 'wave', x: 118, y: 300 } ],
+      line: [[150,52],[132,110],[116,170],[112,230],[120,290],[134,350],[146,392]] },
+
+    harp: { name: 'Harp Falls', cls: 'II', mi: 9.4, anchor: 'r-harp', w: 300, h: 400, start: 150,
+      move: 'Read & run down the middle. Big glassy waves at high water.',
+      obst: [ { t: 'wave', x: 150, y: 150 }, { t: 'wave', x: 150, y: 230 } ],
+      line: [[150,52],[150,150],[150,260],[150,368]] },
+
+    triplet: { name: 'Triplet Falls', cls: 'III+', mi: 11.0, anchor: 'r-triplet', w: 300, h: 430, start: 112, scout: 'L',
+      move: 'Enter center on the tongue, then WORK LEFT hard — the Birth Canal sieve is river-right.',
+      obst: [
+        { t: 'rock', x: 96, y: 120, rx: 8, ry: 6 }, { t: 'rock', x: 140, y: 132, rx: 7, ry: 5 },
+        { t: 'wave', x: 150, y: 205 },
+        { t: 'rock', x: 206, y: 300, rx: 17, ry: 13, name: 'triplet' }, { t: 'rock', x: 224, y: 326, rx: 15, ry: 12, name: 'triplet' },
+        { t: 'sieve', x: 210, y: 320, rx: 30, ry: 30, name: 'BIRTH CANAL sieve' } ],
+      line: [[112,52],[122,100],[138,150],[152,196],[160,240],[148,286],[124,326],[118,368],[124,402]] },
+
+    hells: { name: "Hell's Half Mile", cls: 'III/IV', mi: 11.6, anchor: 'r-hells', w: 300, h: 450, start: 138, scout: 'L',
+      move: 'Enter left of center, work right through the boulder garden, pass LEFT of Lucifer.',
+      obst: [
+        { t: 'rock', x: 112, y: 128, rx: 8, ry: 6 }, { t: 'rock', x: 134, y: 148, rx: 7, ry: 5 },
+        { t: 'rock', x: 100, y: 160, rx: 7, ry: 5 }, { t: 'rock', x: 150, y: 170, rx: 6, ry: 4 },
+        { t: 'hole', x: 158, y: 222, rx: 17, ry: 13, name: 'LUCIFER pour-over' },
+        { t: 'rock', x: 190, y: 262, rx: 11, ry: 8, name: 'Huggy Bear' }, { t: 'rock', x: 206, y: 276, rx: 10, ry: 7, name: 'Huggy Bear' },
+        { t: 'wall', x: 156, y: 350, rx: 14, ry: 20, name: 'island' } ],
+      line: [[138,58],[128,108],[140,146],[152,178],[136,208],[130,236],[126,272],[128,308],[132,344],[138,400]] },
+
+    wildmountain: { name: 'Wild Mountain', cls: 'II', mi: 14.0, anchor: 'r-wildmountain', w: 300, h: 400, start: 150,
+      move: 'Read & run. Victory lap after Hells.',
+      obst: [ { t: 'wave', x: 150, y: 170 } ], line: [[150,52],[150,368]] },
+
+    whirlpool: { name: 'Whirlpool Canyon', cls: 'II', mi: 20.9, anchor: 'r-whirlpool', w: 300, h: 400, start: 150,
+      move: 'Riffle at summer flows. Boils swirl at high water.',
+      obst: [ { t: 'wave', x: 150, y: 140 }, { t: 'boil', x: 130, y: 220, rx: 12, ry: 12 }, { t: 'boil', x: 176, y: 252, rx: 10, ry: 10 } ],
+      line: [[150,52],[150,368]] },
+
+    damsite: { name: 'Damsite', cls: 'II', mi: 21.5, anchor: 'r-damsite', w: 300, h: 400, start: 150,
+      move: 'Read & run past history — the 1955 dam that was never built.',
+      obst: [ { t: 'wave', x: 150, y: 160 } ], line: [[150,52],[150,368]] },
+
+    seacliff: { name: 'Seacliff', cls: 'II', mi: 21.9, anchor: 'r-seacliff', w: 300, h: 400, start: 150,
+      move: 'Read & run into camp — the beach is 0.1 mi below.',
+      obst: [ { t: 'wave', x: 150, y: 150 } ], line: [[150,52],[150,368]] },
+
+    greasypliers: { name: 'Greasy Pliers', cls: 'II', mi: 26.9, anchor: 'r-greasypliers', w: 300, h: 400, start: 150,
+      move: 'Any line goes — pick one and commit.',
+      obst: [ { t: 'wave', x: 150, y: 170 } ], line: [[150,52],[150,368]] },
+
+    entranceexam: { name: 'Entrance Exam', cls: 'II', mi: 36.2, anchor: 'r-entranceexam', w: 300, h: 400, start: 150,
+      move: "Don't hit the rock. Dodge left, then back right.",
+      obst: [ { t: 'rock', x: 150, y: 200, rx: 18, ry: 14, name: 'THE rock' } ],
+      line: [[150,52],[136,140],[118,200],[134,270],[150,368]] },
+
+    moonshine: { name: 'Moonshine', cls: 'III', mi: 36.5, anchor: 'r-moonshine', w: 300, h: 430, start: 142, scout: 'L',
+      move: 'Enter center-LEFT of the top hole, then work RIGHT at the end.',
+      obst: [
+        { t: 'hole', x: 190, y: 140, rx: 12, ry: 12, name: 'hole vs right cliff' },
+        { t: 'wave', x: 140, y: 200 }, { t: 'rock', x: 148, y: 282, rx: 13, ry: 10, name: 'mid-river rock' } ],
+      line: [[142,52],[128,120],[132,180],[140,232],[120,282],[150,330],[172,352],[168,392]] },
+
+    sob: { name: 'S.O.B.', cls: 'II/III', mi: 37.5, anchor: 'r-sob', w: 300, h: 430, start: 166,
+      move: 'Run RIGHT through the wave train, off the left wall.',
+      obst: [
+        { t: 'wave', x: 126, y: 160 }, { t: 'rock', x: 128, y: 218, rx: 13, ry: 10, name: 'center rock' },
+        { t: 'wall', x: 88, y: 268, rx: 16, ry: 34, name: 'left wall' } ],
+      line: [[166,52],[144,110],[136,164],[152,214],[158,262],[172,314],[172,388]] },
+
+    schoolboy: { name: 'Schoolboy', cls: 'II/III', mi: 38.0, anchor: 'r-schoolboy', w: 300, h: 430, start: 150,
+      move: 'Ride the wave train, keep off the left wall.',
+      obst: [ { t: 'wave', x: 148, y: 160 }, { t: 'wall', x: 104, y: 275, rx: 15, ry: 34, name: 'left wall' } ],
+      line: [[150,52],[154,140],[160,210],[164,270],[158,330],[152,388]] },
+
+    schoolgirl: { name: 'School Girl', cls: 'II', mi: 38.3, anchor: 'r-schoolgirl', w: 300, h: 400, start: 150,
+      move: 'Read & run.',
+      obst: [ { t: 'wave', x: 150, y: 160 } ], line: [[150,52],[150,368]] },
+
+    inglesby: { name: 'Inglesby', cls: 'II/III', mi: 41.4, anchor: 'r-inglesby', w: 300, h: 430, start: 150,
+      move: 'Wave train — give the hole room. Wind can push you left. Last one!',
+      obst: [ { t: 'wave', x: 150, y: 140 }, { t: 'hole', x: 150, y: 230, rx: 14, ry: 11, name: 'the hole' } ],
+      line: [[150,52],[146,120],[136,180],[122,232],[140,290],[150,368]] }
+  };
+
+  /* Bonus B — Tiki Night "castaway" drink generator (all improvisable from a river cooler). */
+  D.TIKI_DRINKS = [
+    { name: 'The Lucifer', kind: 'cocktail', build: 'Dark rum, lime, ginger beer, a float of bitters. Named for the pour-over that snatches boats — this one snatches evenings.' },
+    { name: 'Birth Canal Punch', kind: 'cocktail', build: 'Rum, pineapple, orange, splash of grenadine sunk to the bottom. Work LEFT.' },
+    { name: 'Steamboat Rock Cooler', kind: 'mocktail', build: 'Ginger beer, lime, a fat sprig of mint, lots of cooler ice. Zero-proof, full send.' },
+    { name: 'Echo Park Spritz', kind: 'cocktail', build: 'White wine or prosecco, soda, orange, frozen grapes for ice.' },
+    { name: 'Groover Sunrise', kind: 'cocktail', build: 'Tequila, OJ, grenadine. Best NOT enjoyed near the groover.' },
+    { name: 'Yampa Confluence', kind: 'mocktail', build: 'Two juices that meet in the cup: tart cherry + lemonade over ice. Undammed.' },
+    { name: 'Powell 1869', kind: 'cocktail', build: 'Whiskey, a little water, and gratitude that you did better than he did. Salvaged from the keg.' },
+    { name: 'Hawaiian Shirt Mai Tai', kind: 'cocktail', build: 'Rum, lime, orange, whatever nutty syrup survived the dry bag. Loud like the shirt.' }
+  ];
+})();
+
+
+/* ===== 10-theme-type.js ===== */
+/* ============================================================================
+   THEME (light/dark/sun/auto) · BIG-TEXT scale · nav helpers · Tools hub.
+   [sunlight-theme] [big-text-slider] [haptic-and-motion-honor: haptics toggle]
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+
+  /* ---- nav + tools registry (other modules plug in here) ---- */
+  var navWrap = function () { return LOD.qs('nav.topnav .wrap'); };
+  LOD.addNav = function (node, opts) {
+    var w = navWrap(); if (!w) return;
+    var ref = LOD.$('themeBtn');
+    if (opts && opts.before && ref) w.insertBefore(node, ref); else w.appendChild(node);
+    return node;
+  };
+  LOD.navBtn = function (label, onClick, opts) {
+    var b = LOD.el('button', { type: 'button', class: 'lod-navbtn' + ((opts && opts.cls) ? ' ' + opts.cls : ''), onclick: onClick, title: (opts && opts.title) || label }, label);
+    return LOD.addNav(b, opts);
+  };
+  LOD.tools = [];
+  LOD.registerTool = function (cfg) { LOD.tools.push(cfg); }; // {icon,label,desc,onClick}
+
+  function openTools() {
+    var list = LOD.el('div', { class: 'lod-tool-grid' });
+    LOD.tools.forEach(function (t) {
+      list.appendChild(LOD.el('button', { class: 'lod-tool-card', onclick: function () { LOD.closeSheet(); setTimeout(t.onClick, 40); } }, [
+        LOD.el('div', { class: 'lod-tool-ico' }, t.icon || '•'),
+        LOD.el('div', {}, [ LOD.el('div', { class: 'lod-tool-label' }, t.label), LOD.el('div', { class: 'lod-note' }, t.desc || '') ])
+      ]));
+    });
+    LOD.openSheet({ title: 'Tools & settings', content: list });
+  }
+
+  /* ---- THEME: 4-way cycle, taking over the existing themeBtn cleanly ---- */
+  var THEMES = ['light', 'dark', 'sun', 'auto'];
+  var LABELS = { light: 'Light', dark: 'Dark', sun: 'Sunlight', auto: 'Auto' };
+  var KEY = 'lodore-theme';
+  function curTheme() { var t = LOD.store.get(KEY, 'auto'); return THEMES.indexOf(t) < 0 ? 'auto' : t; }
+  function applyTheme(t) {
+    var root = document.documentElement;
+    if (t === 'auto') { delete root.dataset.theme; } else { root.dataset.theme = t; }
+    LOD.store.set(KEY, t);
+    var btn = LOD.$('themeBtn');
+    if (btn) { btn.textContent = 'Theme: ' + LABELS[t]; btn.setAttribute('aria-label', 'Colour theme: ' + LABELS[t] + ' — tap to change'); }
+    try { if (typeof window.drawStrip === 'function') window.drawStrip(LOD.curMile()); } catch (e) {}
+  }
+  function cycleTheme() { var i = THEMES.indexOf(curTheme()); applyTheme(THEMES[(i + 1) % THEMES.length]); LOD.haptic(10); }
+
+  /* ---- BIG TEXT ---- */
+  var FKEY = 'lodore-fontscale', FCLASS = ['', 'fs-lg', 'fs-huge'], FLABEL = ['A', 'A+', 'A++'];
+  function curScale() { var n = parseInt(LOD.store.get(FKEY, '0'), 10); return (n >= 0 && n <= 2) ? n : 0; }
+  function applyScale(n) {
+    var root = document.documentElement;
+    root.classList.remove('fs-lg', 'fs-huge'); if (FCLASS[n]) root.classList.add(FCLASS[n]);
+    LOD.store.set(FKEY, String(n));
+    var b = LOD.$('lodFontBtn'); if (b) b.textContent = FLABEL[n];
+  }
+  function cycleScale() { applyScale((curScale() + 1) % 3); LOD.haptic(10); }
+
+  LOD.ready(function () {
+    // Take over themeBtn: clone to drop the original inline listener, then own it.
+    var old = LOD.$('themeBtn');
+    if (old) {
+      var nb = old.cloneNode(true); nb.id = 'themeBtn'; old.parentNode.replaceChild(nb, old);
+      nb.addEventListener('click', cycleTheme);
+    }
+    applyTheme(curTheme());
+
+    // Big-text button next to theme
+    var fb = LOD.el('button', { id: 'lodFontBtn', type: 'button', class: 'lod-navbtn', title: 'Text size (Normal / Large / Huge)', 'aria-label': 'Text size', onclick: cycleScale }, FLABEL[curScale()]);
+    LOD.addNav(fb, { before: true });
+    applyScale(curScale());
+
+    // Tools hub button
+    LOD.navBtn('⚙️ Tools', openTools, { title: 'Tools & settings', cls: 'tools' });
+
+    // Haptics toggle lives in Tools (Android-only cue; iOS has no Vibration API)
+    LOD.registerTool({
+      icon: '⚙️', label: 'Settings', desc: 'Haptics, theme, text size',
+      onClick: function () {
+        var hapOn = LOD.store.get('lodore-haptics', '1') !== '0';
+        var hapRow = LOD.el('label', { class: 'lod-setrow' }, [
+          LOD.el('input', { type: 'checkbox', checked: hapOn ? true : false, onchange: function (e) { LOD.store.set('lodore-haptics', e.target.checked ? '1' : '0'); } }),
+          LOD.el('span', {}, typeof navigator.vibrate === 'function' ? 'Haptic cues (vibrate on actions & alerts)' : 'Haptic cues (this device has no vibration — no effect)')
+        ]);
+        var themeRow = LOD.el('div', { class: 'lod-setrow' }, [
+          LOD.el('span', {}, 'Theme'),
+          LOD.el('span', { class: 'lod-seg' }, THEMES.map(function (t) {
+            return LOD.el('button', { class: 'lod-btn ghost' + (curTheme() === t ? ' on' : ''), onclick: function () { applyTheme(t); LOD.closeSheet(); } }, LABELS[t]);
+          }))
+        ]);
+        var sizeRow = LOD.el('div', { class: 'lod-setrow' }, [
+          LOD.el('span', {}, 'Text size'),
+          LOD.el('span', { class: 'lod-seg' }, [0, 1, 2].map(function (n) {
+            return LOD.el('button', { class: 'lod-btn ghost' + (curScale() === n ? ' on' : ''), onclick: function () { applyScale(n); LOD.closeSheet(); } }, ['Normal', 'Large', 'Huge'][n]);
+          }))
+        ]);
+        LOD.openSheet({ title: 'Settings', content: LOD.el('div', {}, [themeRow, sizeRow, hapRow,
+          LOD.el('p', { class: 'lod-note', style: { marginTop: '14px' } }, 'Sunlight theme maximises contrast for direct desert glare. All settings are saved on this device and work offline.')]) });
+      }
+    });
+  });
+})();
+
+
+/* ===== 14-movingmap.js ===== */
+/* ============================================================================
+   VECTOR MOVING-MAP [vector-moving-map] [heading-side-of-river (orientation aid)]
+   A real top-down map of the canyon drawn purely from RIVER + LM on a <canvas>.
+   No tiles, no basemap, no network — themes via CSS custom properties.
+   YOU dot = mileToLatLng(currentMile) (consistent with snap(), works in manual
+   mode). Rapids are MARKERS, never a drawn "line" — scout on the day.
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+  var KX0 = 111319.9, KY = 111132.9;
+  var wrap, cv, ctx, modeFollow = false, glyphs = [], proj = null, dpr = 1;
+
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || v; }
+
+  function makeProj(pts, W, H, pad) {
+    var lat0 = pts[0][0], lng0 = pts[0][1], KXX = KX0 * Math.cos(lat0 * Math.PI / 180);
+    var xs = [], ys = [];
+    for (var i = 0; i < pts.length; i++) { xs.push((pts[i][1] - lng0) * KXX); ys.push(-(pts[i][0] - lat0) * KY); }
+    var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs);
+    var miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+    var bw = (maxx - minx) || 1, bh = (maxy - miny) || 1;
+    var s = Math.min((W - 2 * pad) / bw, (H - 2 * pad) / bh);
+    var ox = (W - bw * s) / 2 - minx * s, oy = (H - bh * s) / 2 - miny * s;
+    return function (lat, lng) { return [ (lng - lng0) * KXX * s + ox, -(lat - lat0) * KY * s + oy ]; };
+  }
+
+  function windowPts(cur) {
+    var R = RIVER;
+    if (!modeFollow) return R;
+    var lo = cur - 0.85, hi = cur + 0.85, sub = R.filter(function (p) { return p[2] >= lo && p[2] <= hi; });
+    return sub.length >= 2 ? sub : R;
+  }
+
+  function draw() {
+    if (!cv || !ctx) return;
+    var cur = LOD.curMile();
+    var cssW = wrap.clientWidth || 320, cssH = 300;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = cssW * dpr; cv.height = cssH * dpr; cv.style.width = cssW + 'px'; cv.style.height = cssH + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+    ctx.fillStyle = css('--buff'); ctx.fillRect(0, 0, cssW, cssH);
+
+    var R = RIVER, win = windowPts(cur);
+    proj = makeProj(win, cssW, cssH, 26);
+
+    // river ribbon
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.strokeStyle = css('--river'); ctx.lineWidth = modeFollow ? 9 : 4.5; ctx.globalAlpha = .5;
+    ctx.beginPath();
+    for (var i = 0; i < R.length; i++) { var p = proj(R[i][0], R[i][1]); if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); }
+    ctx.stroke();
+    ctx.strokeStyle = css('--river'); ctx.lineWidth = modeFollow ? 3 : 1.6; ctx.globalAlpha = 1;
+    ctx.stroke();
+
+    // landmark glyphs
+    glyphs = [];
+    var ink = css('--ink'), red = css('--red'), green = css('--green'), muted = css('--muted'), paper = css('--paper');
+    ctx.font = "700 10px 'Avenir Next',Segoe UI,Arial,sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    LM.forEach(function (l) {
+      var ll = LOD.mileToLatLng(l.mi); if (!ll) return; var s = proj(ll.lat, ll.lng);
+      if (s[0] < -20 || s[0] > cssW + 20 || s[1] < -20 || s[1] > cssH + 20) return;
+      var hit = 12;
+      if (l.type === 'camp') {
+        ctx.fillStyle = green; tri(s[0], s[1], 7);
+      } else if (l.type === 'rapid') {
+        var c = l.cls || '', big = /IV/.test(c), mid = /III/.test(c);
+        ctx.fillStyle = red;
+        if (big || mid) { tri(s[0], s[1] + 2, big ? 7 : 5.5); if (big) ring(s[0], s[1], 8, red); }
+        else { ctx.strokeStyle = red; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(s[0] - 4, s[1] + 3); ctx.lineTo(s[0], s[1] - 3); ctx.lineTo(s[0] + 4, s[1] + 3); ctx.stroke(); }
+      } else if (l.type === 'ramp') {
+        ctx.fillStyle = ink; ctx.fillRect(s[0] - 3, s[1] - 5, 6, 10);
+      } else if (l.type === 'water') {
+        dot(s[0], s[1], 4, css('--river'), paper, 'W');
+      } else if (l.type === 'lunch') {
+        dot(s[0], s[1], 4, muted, paper, 'L');
+      } else if (l.type === 'hike') {
+        dot(s[0], s[1], 3.4, muted, paper, '');
+      } else { ctx.fillStyle = muted; ctx.beginPath(); ctx.arc(s[0], s[1], 2, 0, 7); ctx.fill(); hit = 8; }
+      glyphs.push({ x: s[0], y: s[1], r: hit, lm: l });
+      if (modeFollow && (l.type === 'camp' || l.type === 'rapid')) {
+        ctx.fillStyle = ink; ctx.strokeStyle = paper; ctx.lineWidth = 3; ctx.textAlign = 'left';
+        var nm = l.name.split('—')[0].split('(')[0].trim();
+        ctx.strokeText(nm, s[0] + 9, s[1]); ctx.fillText(nm, s[0] + 9, s[1]); ctx.textAlign = 'center';
+      }
+    });
+
+    // YOU dot (from the snapped/entered mile, never a raw off-centerline coord)
+    var me = LOD.mileToLatLng(cur);
+    if (me) {
+      var m = proj(me.lat, me.lng);
+      ctx.beginPath(); ctx.arc(m[0], m[1], 11, 0, 7); ctx.fillStyle = red; ctx.globalAlpha = .18; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(m[0], m[1], 7, 0, 7); ctx.fillStyle = red; ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = paper; ctx.stroke();
+      ctx.fillStyle = red; ctx.strokeStyle = paper; ctx.lineWidth = 3.5; ctx.textAlign = 'center';
+      ctx.font = "800 12px 'Avenir Next',Segoe UI,Arial,sans-serif";
+      ctx.strokeText('YOU · ' + fmt(cur), m[0], m[1] - 15); ctx.fillText('YOU · ' + fmt(cur), m[0], m[1] - 15);
+    }
+    // north indicator
+    ctx.fillStyle = muted; ctx.font = "700 11px 'Avenir Next',Segoe UI,Arial,sans-serif"; ctx.textAlign = 'left';
+    ctx.fillText('N ↑', 8, 14);
+
+    // orientation aid (downstream compass at current mile)
+    var t = LOD.tangent(cur), oel = LOD.$('lodMapOrient');
+    if (oel && t) oel.textContent = 'Downstream heads ' + t.compass + ' here · facing downstream, river-left is on your left.';
+
+    function tri(x, y, s) { ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s, y + s * .8); ctx.lineTo(x - s, y + s * .8); ctx.closePath(); ctx.fill(); }
+    function ring(x, y, r, c) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.strokeStyle = c; ctx.lineWidth = 1.6; ctx.stroke(); }
+    function dot(x, y, r, fill, txt, letter) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (letter) { ctx.fillStyle = txt; ctx.font = "700 7px Arial"; ctx.fillText(letter, x, y + .5); } }
+  }
+
+  function onTap(e) {
+    if (!proj || !glyphs.length) return;
+    var rect = cv.getBoundingClientRect();
+    var px = (e.clientX - rect.left), py = (e.clientY - rect.top);
+    var best = null, bd = 22;
+    glyphs.forEach(function (g) { var d = Math.hypot(g.x - px, g.y - py); if (d < bd) { bd = d; best = g; } });
+    if (!best) return;
+    showFeature(best.lm, px, py);
+  }
+  function showFeature(l, px, py) {
+    var old = LOD.$('lodMapTip'); if (old) old.remove();
+    var name = l.name.split('—')[0].trim();
+    var tip = LOD.el('div', { id: 'lodMapTip', class: 'lod-map-tip' }, [
+      LOD.el('div', { class: 'lod-map-tip-name' }, name),
+      LOD.el('div', { class: 'lod-note' }, 'Mile ' + fmt(l.mi) + (l.cls ? ' · Class ' + l.cls : '') + (l.side && l.side !== '—' ? ' · river ' + (l.side === 'L' ? 'left' : 'right') : '')),
+      LOD.el('div', { class: 'lod-map-tip-btns' }, [
+        l.anchor ? LOD.el('button', { class: 'lod-btn ghost', onclick: function () { location.hash = '#' + l.anchor; hideTip(); } }, 'Open ›') : null,
+        LOD.el('button', { class: 'lod-btn ghost', onclick: function () { window.setMile(l.mi); hideTip(); } }, 'Set position here')
+      ])
+    ]);
+    tip.style.left = Math.max(6, Math.min(px - 80, wrap.clientWidth - 170)) + 'px';
+    tip.style.top = Math.max(6, py - 8) + 'px';
+    wrap.appendChild(tip);
+    setTimeout(function () { document.addEventListener('click', hideTip, { once: true }); }, 0);
+  }
+  function hideTip() { var t = LOD.$('lodMapTip'); if (t) t.remove(); }
+
+  LOD.ready(function () {
+    var strip = LOD.$('stripWrap'); if (!strip || !RIVER) return;
+    modeFollow = LOD.store.get('lodore-mapmode', 'canyon') === 'follow';
+
+    var toggle = LOD.el('button', { class: 'lod-btn ghost', id: 'lodMapMode', onclick: function () {
+      modeFollow = !modeFollow; LOD.store.set('lodore-mapmode', modeFollow ? 'follow' : 'canyon');
+      this.textContent = modeFollow ? '⤢ Whole canyon' : '⊙ Follow me'; draw();
+    } }, modeFollow ? '⤢ Whole canyon' : '⊙ Follow me');
+
+    cv = LOD.el('canvas', { id: 'lodMap', role: 'img', 'aria-label': 'Top-down schematic map of the river canyon with your position; details are in the readout above.' });
+    try { ctx = cv.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) return; // no canvas support — skip the map, everything else still works
+    wrap = LOD.el('div', { id: 'lodMapWrap', class: 'lod-map-wrap' }, [
+      LOD.el('div', { class: 'lod-map-head' }, [ LOD.el('b', { class: 'sans' }, 'Canyon map'), toggle ]),
+      cv,
+      LOD.el('div', { id: 'lodMapOrient', class: 'lod-note' }, ''),
+      LOD.el('div', { class: 'lod-note', style: { marginTop: '3px' } }, 'Schematic centre-line from the GPS track — camps ▲, rapids ▽ (bigger = harder). Markers only, not the line through a rapid. Scout and read the water on the day.')
+    ]);
+    strip.parentNode.insertBefore(wrap, strip.nextSibling);
+    cv.addEventListener('click', onTap);
+
+    LOD.onMile(function () { draw(); });
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 150); });
+    // repaint on theme change
+    var mo = new MutationObserver(function () { draw(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    draw();
+  });
+})();
+
+
+/* ===== 15-locator-ux.js ===== */
+/* ============================================================================
+   LOCATOR UX — sticky dock (mini-bar + one-thumb controls), discoverable
+   auto-centering strip + class legend, deep-link & "last known" position state.
+   [sticky-you-are-here-minibar][fat-locator-controls][discoverable-strip-scroll]
+   [shape-coded-class-badges: legend][deep-link-state]
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+  // TAKEOUT is a top-level const in the base script (shared global lexical env) — use it bare.
+
+  /* position confidence: link-restored / cold-restored miles are "unconfirmed" */
+  LOD.confirmed = true;
+  function markConfirmed() { LOD.confirmed = true; }
+
+  /* ---------- sticky dock ---------- */
+  var dock, faceInfo, faceCtrl, thumbMode;
+  function buildDock() {
+    var fileHideFind = !LOD.hasGPS;
+    faceInfo = LOD.el('button', { class: 'lod-dock-info', 'aria-label': 'Your position — tap to open the locator', onclick: function () { var l = LOD.$('locator'); if (l) l.scrollIntoView({ behavior: LOD.reducedMotion ? 'auto' : 'smooth' }); } }, [
+      LOD.el('span', { class: 'lod-dock-chip', id: 'dockMile' }, 'Mile —'),
+      LOD.el('span', { class: 'lod-dock-chip rapid', id: 'dockRapid' }, '—'),
+      LOD.el('span', { class: 'lod-dock-chip camp', id: 'dockCamp' }, '—')
+    ]);
+    faceCtrl = LOD.el('div', { class: 'lod-dock-ctrl' }, [
+      fileHideFind ? null : LOD.el('button', { class: 'lod-btn primary', onclick: function () { var b = LOD.$('gpsBtn'); if (b) b.click(); } }, '📍 Find me'),
+      LOD.el('button', { class: 'lod-btn', onclick: function () { var b = LOD.$('minusBtn'); if (b) b.click(); } }, '−0.2'),
+      LOD.el('span', { class: 'lod-dock-mile', id: 'dockMileC' }, 'Mile 0.0'),
+      LOD.el('button', { class: 'lod-btn', onclick: function () { var b = LOD.$('plusBtn'); if (b) b.click(); } }, '+0.2')
+    ]);
+    dock = LOD.el('div', { id: 'lodDock', role: 'status', 'aria-live': 'off' }, [faceInfo, faceCtrl]);
+    document.body.appendChild(dock);
+  }
+  function updateDock() {
+    if (!dock) return;
+    var loc = LOD.$('locator'); if (!loc) return;
+    var above = loc.getBoundingClientRect().bottom < 4;
+    if (above) { dock.dataset.face = 'info'; dock.hidden = false; }
+    else if (thumbMode) { dock.dataset.face = 'ctrl'; dock.hidden = false; }
+    else { dock.hidden = true; }
+  }
+  function writeDock(m) {
+    var nr = LOD.$('nextRapid'), nrs = LOD.$('nextRapidSub'), nc = LOD.$('nextCamp'), ncs = LOD.$('nextCampSub');
+    var manual = !LOD.followActive() || !LOD.confirmed;
+    var dm = LOD.$('dockMile'); if (dm) dm.textContent = 'Mile ' + fmt(m) + (manual ? '' : ' ●');
+    var dmc = LOD.$('dockMileC'); if (dmc) dmc.textContent = 'Mile ' + fmt(m);
+    var dr = LOD.$('dockRapid'); if (dr && nr) dr.textContent = '↓ ' + (nr.textContent || '—').replace(/\s*\(.*\)/, '') + (nrs ? ' · ' + (nrs.textContent.split('·')[0].trim()) : '');
+    var dc = LOD.$('dockCamp'); if (dc && nc) dc.textContent = '⛺ ' + (nc.textContent || '—') + (ncs ? ' · ' + (ncs.textContent.split('·')[0].trim()) : '');
+    dock && dock.classList.toggle('manual', manual);
+  }
+
+  /* ---------- discoverable strip: day chips, auto-center, drag-guard, legend ---------- */
+  var lastManualTouch = 0;
+  function centerStrip(m) {
+    var sw = LOD.$('stripWrap'); if (!sw) return;
+    var svg = sw.querySelector('svg'); if (!svg) return;
+    if (Date.now() - lastManualTouch < 7000) return; // don't yank while user inspects
+    var W = 1150, x0 = 40, x1 = W - 30;
+    var frac = (x0 + (m / TAKEOUT) * (x1 - x0)) / W;
+    var target = frac * svg.scrollWidth - sw.clientWidth / 2;
+    target = Math.max(0, Math.min(target, svg.scrollWidth - sw.clientWidth));
+    try { sw.scrollTo({ left: target, behavior: LOD.reducedMotion ? 'auto' : 'smooth' }); } catch (e) { sw.scrollLeft = target; }
+  }
+  function buildStripExtras() {
+    var sw = LOD.$('stripWrap'); if (!sw) return;
+    // day-jump chips (built once, live above the strip)
+    var chips = LOD.el('div', { class: 'lod-strip-chips sans' }, (DAYS || []).map(function (d) {
+      return LOD.el('button', { class: 'lod-chip', onclick: function () { lastManualTouch = 0; window.setMile(d.from); } }, 'Day ' + d.n);
+    }).concat([ LOD.el('button', { class: 'lod-chip', onclick: function () { lastManualTouch = 0; centerStrip(LOD.curMile()); } }, '⊙ Jump to me') ]));
+    sw.parentNode.insertBefore(chips, sw);
+    // class legend + scout ethos (visible, not aria-hidden)
+    var legend = LOD.el('div', { class: 'lod-strip-legend sans small muted' }, [
+      LOD.el('span', {}, '▽ II'), LOD.el('span', {}, '▼ III'), LOD.el('span', {}, '▼◯ IV'),
+      LOD.el('span', { class: 'lod-rulewarn' }, 'ratings approximate — scout & read the water on the day')
+    ]);
+    sw.parentNode.insertBefore(legend, sw.nextSibling);
+    // drag-vs-tap guard: cancel the original click-to-set if the pointer was dragged
+    var downX = 0, downY = 0, downT = 0;
+    sw.addEventListener('pointerdown', function (e) { downX = e.clientX; downY = e.clientY; downT = Date.now(); lastManualTouch = Date.now(); }, true);
+    sw.addEventListener('click', function (e) {
+      if (Math.abs(e.clientX - downX) > 10 || Math.abs(e.clientY - downY) > 10 || Date.now() - downT > 500) {
+        e.stopImmediatePropagation(); // it was a scroll-drag, not a position tap
+      }
+    }, true);
+    sw.addEventListener('scroll', function () { lastManualTouch = Date.now(); });
+  }
+
+  /* ---------- deep-link + cold restore + unconfirmed flag ---------- */
+  function restorePosition() {
+    var h = location.hash, m = null, scrollTo = null;
+    var mm = /#mile=([\d.]+)/.exec(h);
+    if (mm) m = parseFloat(mm[1]);
+    else if (/^#day[1-5]$/.test(h)) scrollTo = h.slice(1);
+    else if (h && RAPID_ROWS && RAPID_ROWS.some(function (r) { return r[6] === h.slice(1); })) {
+      var row = RAPID_ROWS.filter(function (r) { return r[6] === h.slice(1); })[0]; m = parseFloat(row[0]); scrollTo = h.slice(1);
+    }
+    if (m == null) { var stored = parseFloat(LOD.store.get('lodore-mile', '')); if (!isNaN(stored) && stored > 0) m = stored; }
+    if (m != null && !isNaN(m)) { LOD.confirmed = false; window.setMile(m); }
+    if (scrollTo) { var el = LOD.$(scrollTo); if (el) setTimeout(function () { el.scrollIntoView(); }, 60); }
+  }
+  var hashT;
+  function writeHash(m) {
+    if (LOD.followActive()) return;
+    clearTimeout(hashT);
+    hashT = setTimeout(function () { try { history.replaceState(null, '', '#mile=' + fmt(m)); } catch (e) {} LOD.store.set('lodore-mile', String(m)); }, 400);
+  }
+
+  LOD.ready(function () {
+    buildDock();
+    buildStripExtras();
+
+    // thumb-mode toggle in the locator controls
+    thumbMode = LOD.store.get('lodore-thumb', '0') === '1';
+    var loc = LOD.qs('.locator');
+    if (loc) {
+      var tb = LOD.el('label', { class: 'lod-thumb-toggle sans small' }, [
+        LOD.el('input', { type: 'checkbox', checked: thumbMode ? true : false, onchange: function (e) { thumbMode = e.target.checked; LOD.store.set('lodore-thumb', thumbMode ? '1' : '0'); updateDock(); } }),
+        LOD.el('span', {}, 'One-thumb control bar (big buttons pinned to the bottom)')
+      ]);
+      loc.appendChild(tb);
+    }
+
+    // confirm position on any manual interaction (capturing, so it beats the original handler)
+    ['mileNum', 'mileRange', 'minusBtn', 'plusBtn', 'lmSelect'].forEach(function (id) {
+      var el = LOD.$(id); if (el) { el.addEventListener('input', markConfirmed, true); el.addEventListener('change', markConfirmed, true); el.addEventListener('click', markConfirmed, true); }
+    });
+    LOD.onFix(function () { markConfirmed(); });
+
+    // react to every position change
+    LOD.onMile(function (m) {
+      writeDock(m);
+      centerStrip(m);
+      writeHash(m);
+      // append an honesty flag to the position sub-line when the fix is a restored/last-known one
+      var sub = LOD.$('posSub');
+      if (sub && !LOD.confirmed && sub.textContent.indexOf('last known') < 0) sub.textContent += ' · last known — unconfirmed';
+    });
+
+    // dock visibility follows scroll + locator intersection
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(updateDock, { threshold: [0, 1] }).observe(LOD.$('locator'));
+    }
+    window.addEventListener('scroll', function () { updateDock(); }, { passive: true });
+
+    restorePosition();
+    updateDock();
+  });
+})();
+
+
+/* ===== 16-search.js ===== */
+/* ============================================================================
+   OFFLINE SEARCH / JUMP [offline-search-jump]
+   Filters the in-memory landmark list. Tapping a result NAVIGATES (never
+   silently moves your position); setting position is a separate explicit action.
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+  var overlay, input, results, deb;
+
+  function open() {
+    overlay.hidden = false; input.value = ''; render('');
+    setTimeout(function () { input.focus(); }, 30);
+  }
+  function close() { overlay.hidden = true; }
+
+  function highlightRow(mi) {
+    var tb = LOD.qs('#mileTable tbody'); if (!tb) return;
+    LOD.qsa('tr', tb).forEach(function (tr) {
+      if (Math.abs(parseFloat(tr.dataset.mi) - mi) < 0.001) {
+        tr.classList.add('lod-flash'); tr.scrollIntoView({ block: 'center', behavior: LOD.reducedMotion ? 'auto' : 'smooth' });
+        setTimeout(function () { tr.classList.remove('lod-flash'); }, 2200);
+      }
+    });
+  }
+  function goTo(l) {
+    close();
+    if (l.anchor) { location.hash = '#' + l.anchor; }
+    else { var day = window.dayOf(l.mi); var sec = LOD.$('day' + day.n); if (sec) sec.scrollIntoView(); setTimeout(function () { highlightRow(l.mi); }, 120); }
+  }
+
+  function render(q) {
+    q = (q || '').trim().toLowerCase();
+    results.innerHTML = '';
+    var isNum = /^\d+(\.\d+)?$/.test(q);
+    if (isNum) {
+      var mi = Math.max(0, Math.min(TAKEOUT || 43.3, parseFloat(q)));
+      results.appendChild(LOD.el('button', { class: 'lod-search-row set', onclick: function () { close(); window.setMile(mi); var l = LOD.$('locator'); if (l) l.scrollIntoView(); } }, [
+        LOD.el('b', {}, '⊙ Set my position to mile ' + mi.toFixed(1)), LOD.el('span', { class: 'lod-note' }, 'Updates the locator, next-rapid and camp readouts')
+      ]));
+    }
+    var src = sorted || LM || [];
+    var hits = q ? src.filter(function (l) { return (l.name + ' ' + l.type + ' ' + (l.cls || '')).toLowerCase().indexOf(q) >= 0; }) : src.slice(0, 12);
+    hits.slice(0, 9).forEach(function (l) {
+      var name = l.name.split('—')[0].trim();
+      var row = LOD.el('div', { class: 'lod-search-row' }, [
+        LOD.el('button', { class: 'lod-search-go', onclick: function () { goTo(l); } }, [
+          LOD.el('b', {}, name),
+          LOD.el('span', { class: 'lod-note' }, 'mile ' + fmt(l.mi) + (l.approx ? '±' : '') + ' · ' + (l.cls ? 'Class ' + l.cls : l.type) + (l.side && l.side !== '—' ? ' · river ' + (l.side === 'L' ? 'left' : 'right') : ''))
+        ]),
+        LOD.el('button', { class: 'lod-search-set', title: 'Set my position here', 'aria-label': 'Set my position to ' + name, onclick: function () { close(); window.setMile(l.mi); } }, '⊙')
+      ]);
+      results.appendChild(row);
+    });
+    if (!hits.length && !isNum) results.appendChild(LOD.el('div', { class: 'lod-note', style: { padding: '10px' } }, 'No match. Try a rapid, camp, or a mile number.'));
+  }
+
+  LOD.ready(function () {
+    input = LOD.el('input', { id: 'lodSearchInput', type: 'search', inputmode: 'decimal', placeholder: 'Search rapids, camps, or a mile…', 'aria-label': 'Search the guide',
+      oninput: function (e) { clearTimeout(deb); var v = e.target.value; deb = setTimeout(function () { render(v); }, 120); },
+      onkeydown: function (e) { if (e.key === 'Escape') close(); } });
+    results = LOD.el('div', { id: 'lodSearchResults', role: 'listbox' });
+    var panel = LOD.el('div', { class: 'lod-search-panel' }, [
+      LOD.el('div', { class: 'lod-search-bar' }, [ input, LOD.el('button', { class: 'lod-btn ghost', 'aria-label': 'Close search', onclick: close }, 'Done') ]),
+      results
+    ]);
+    overlay = LOD.el('div', { id: 'lodSearch', hidden: true }, [panel]);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    document.body.appendChild(overlay);
+    LOD.navBtn('🔎', open, { before: true, title: 'Search rapids, camps, miles' });
+  });
+})();
+
+
+/* ===== 17-table-cards.js ===== */
+/* ============================================================================
+   MOBILE TABLE -> CARD [table-to-card-mobile]
+   Adds data-label to the mile-log & rapids-index cells (for the CSS grid card
+   transform) and gently scrolls the current-position card into view on GPS moves.
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+
+  function labelTable(sel) {
+    var t = LOD.qs(sel); if (!t) return;
+    var heads = LOD.qsa('thead th', t).map(function (th) { return th.textContent.trim(); });
+    LOD.qsa('tbody tr', t).forEach(function (tr) {
+      LOD.qsa('td', tr).forEach(function (td, i) { if (heads[i]) td.setAttribute('data-label', heads[i]); });
+    });
+  }
+
+  LOD.ready(function () {
+    labelTable('#mileTable');
+    labelTable('#rapidsTable');
+
+    // scroll the highlighted now-row into view, but only on live GPS moves & when the log is on screen
+    var logVisible = false;
+    var log = LOD.$('mileTable');
+    if (log && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { logVisible = es[0].isIntersecting; }, { threshold: 0.05 }).observe(log);
+    }
+    LOD.onMile(function () {
+      if (!logVisible || !LOD.followActive()) return;
+      var now = LOD.qs('#mileTable tbody tr.now-row');
+      if (now) now.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+    });
+  });
+})();
+
+
+/* ===== 20-gps-live.js ===== */
+/* ============================================================================
+   GPS-LIVE layer. All satellite-only, zero network. Gated to the hosted/installed
+   HTTPS build (hidden in file://) except the pure coord renderer (reused by Safety).
+   [big-latlng-block][speed-eta][kalman-lite-smoothing][wake-lock-follow]
+   [breadcrumb-track-gpx][battery-aware-follow][haptic-and-motion-honor: on-fix]
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+
+  /* ---- shared audio (primed on first user gesture; used by alerts + signal) ---- */
+  LOD.primeAudio = function () {
+    try {
+      if (!LOD._ac) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) LOD._ac = new AC(); }
+      if (LOD._ac && LOD._ac.state === 'suspended') LOD._ac.resume();
+    } catch (e) {}
+  };
+  LOD.beep = function (freq, ms, type, vol) {
+    try {
+      if (!LOD._ac) return; var ac = LOD._ac, o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'square'; o.frequency.value = freq || 880; g.gain.value = vol == null ? 0.08 : vol;
+      o.connect(g); g.connect(ac.destination); o.start();
+      g.gain.setValueAtTime(g.gain.value, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + (ms || 150) / 1000);
+      o.stop(ac.currentTime + (ms || 150) / 1000 + 0.02);
+    } catch (e) {}
+  };
+
+  /* ---- copyable coordinate card (pure renderer, reused by the Safety panel) ---- */
+  // fix: {lat,lng,acc,mile,ts,state:'live'|'stale'|'manual'}
+  LOD.coordCard = function (fix) {
+    var big = (fix.state !== 'manual');
+    var ddm = LOD.toDDM(fix.lat, fix.lng), utm = LOD.ll2utm(fix.lat, fix.lng);
+    var latS = fix.lat.toFixed(5), lngS = fix.lng.toFixed(5);
+    var ageTxt = '';
+    if (fix.ts) { var mins = Math.round((Date.now() - fix.ts) / 60000); ageTxt = mins <= 0 ? 'just now' : (mins < 60 ? mins + ' min ago' : (mins / 60).toFixed(1) + ' h ago'); }
+    var stateEl;
+    if (fix.state === 'live') stateEl = LOD.el('div', { class: 'lod-coord-state live' }, 'LIVE GPS · ±' + Math.round(fix.acc || 0) + ' m · ' + ageTxt);
+    else if (fix.state === 'stale') stateEl = LOD.el('div', { class: 'lod-coord-state stale' }, '⚠ GPS LOST — this is where you were ' + ageTxt + ' (±' + Math.round(fix.acc || 0) + ' m). Move to open sky and press Find me.');
+    else stateEl = LOD.el('div', { class: 'lod-coord-state manual' }, 'MANUAL — NOT a GPS fix. Position estimated from river mile; can be 100 m+ off the actual channel.');
+
+    function row(label, value, copyable) {
+      var kids = [ LOD.el('span', { class: 'lod-coord-lab' }, label), LOD.el('span', { class: 'lod-coord-val' }, value) ];
+      if (copyable) kids.push(LOD.el('button', { class: 'lod-btn ghost lod-coord-copy', 'aria-label': 'Copy ' + label, onclick: function (e) { copy(value, e.target); } }, 'Copy'));
+      return LOD.el('div', { class: 'lod-coord-row' + (copyable ? ' hero' : '') }, kids);
+    }
+    function copy(text, btn) {
+      var done = function () { btn.textContent = 'Copied ✓'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+      var failMsg = function () { btn.textContent = 'select ↓'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, failMsg);
+      else { try { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); } catch (e) { failMsg(); } }
+    }
+    return LOD.el('div', { class: 'lod-coord-card ' + fix.state }, [
+      stateEl,
+      row('Lat, Lng', latS + ', ' + lngS, true),
+      row('Deg/min', ddm.lat + '   ' + ddm.lng, true),
+      row('UTM ' + utm.zone, utm.e + ' E   ' + utm.n + ' N', true),
+      row('River mile', fmt(fix.mile) + ' · Day ' + (dayOf(fix.mile) || {}).n + ' water', false),
+      LOD.el('div', { class: 'lod-note', style: { marginTop: '6px' } }, 'WGS84 decimal degrees. This shows YOUR position to relay by radio or satellite messenger (InReach/Zoleo) — the app cannot call for help. Read the accuracy aloud too.')
+    ]);
+  };
+
+  // best available fix for the Safety panel: live/stale from storage, else manual from mile
+  LOD.bestFix = function () {
+    var f = LOD.lastFix();
+    if (f && f.lat != null && f.lng != null) {
+      var age = Date.now() - (f.ts || 0);
+      return { lat: f.lat, lng: f.lng, acc: f.acc, mile: f.mile, ts: f.ts, state: age < 150000 ? 'live' : 'stale' };
+    }
+    var m = LOD.curMile(), ll = LOD.mileToLatLng(m);
+    return ll ? { lat: ll.lat, lng: ll.lng, acc: 0, mile: m, ts: 0, state: 'manual' } : null;
+  };
+
+  /* ================= live wiring (GPS build only) ================= */
+  if (!LOD.hasGPS) { return; }
+
+  /* ---- smoothing filter (Follow only; reset on gaps; snap near rapids) ---- */
+  var fst = null; // {mile, vel, ts}
+  LOD._filter = function (r, pos) {
+    var now = (pos && pos.timestamp) || Date.now();
+    if (!LOD.followActive()) { fst = null; return r.mile; }             // one-shot Find-me = raw
+    if (!fst || (now - fst.ts) > 45000) { fst = { mile: r.mile, vel: 0, ts: now }; return r.mile; }
+    var dt = (now - fst.ts) / 1000; if (dt <= 0) return r.mile;
+    var pm = fst.mile + fst.vel * dt;                                    // predict
+    var nearRapid = (RAPID_ROWS || []).some(function (x) { return Math.abs(parseFloat(x[0]) - r.mile) < 0.2; });
+    var jump = Math.abs(r.mile - pm) > 0.15;
+    var acc = r.d != null ? Math.max(30, (pos && pos.coords.accuracy) || 60) : 60;
+    var w = jump || nearRapid ? 0.9 : (30 / (30 + Math.pow(acc / 30, 2) * 20)); // trust measurement more when accurate/near hazard
+    var mile = pm + w * (r.mile - pm);
+    var vel = (mile - fst.mile) / (dt / 3600); if (vel < 0) vel = 0; if (vel > 6) vel = 6;
+    fst = { mile: mile, vel: 0.6 * fst.vel + 0.4 * vel, ts: now };
+    return mile;
+  };
+
+  /* ---- speed / ETA ---- */
+  var prev = null, ema = null, lastProgress = 0;
+  function fmtDur(h) {
+    if (h == null || !isFinite(h) || h <= 0) return '—';
+    if (h > 2) return '>2 h';
+    var mins = Math.round(h * 60); return mins < 60 ? mins + ' min' : Math.floor(mins / 60) + ' h ' + (mins % 60) + ' m';
+  }
+  function updatePace() {
+    var tile = LOD.$('paceTile'); if (!tile) return;
+    var m = LOD.curMile(), stopped = (Date.now() - lastProgress) > 120000;
+    var val = LOD.$('paceVal'), sub = LOD.$('paceSub');
+    if (!ema || stopped) { val.textContent = stopped ? 'Stopped' : 'Flatwater pace'; sub.textContent = stopped ? 'ETA paused — no forward progress' : 'move a bit for a pace estimate'; return; }
+    var nextR = (sorted || []).find(function (l) { return l.type === 'rapid' && l.mi > m + 0.001; });
+    var camp = dayOf(m).to, tk = TAKEOUT || 43.3;
+    val.textContent = 'Drifting ~' + ema.toFixed(1) + ' mph';
+    var parts = [];
+    if (nextR) parts.push('rapid ' + fmtDur((nextR.mi - m) / ema));
+    parts.push('camp ' + fmtDur((camp - m) / ema));
+    if (m < tk - 0.05) parts.push('take-out ' + fmtDur((tk - m) / ema));
+    sub.textContent = parts.join(' · ') + ' · moving-drift only, not a schedule';
+  }
+
+  /* ---- breadcrumb track ---- */
+  var track = LOD.store.getJSON('lodore-track', []) || [];
+  var sinceSave = 0;
+  function logPoint(pos, r) {
+    var c = pos.coords; if ((c.accuracy || 999) > 200) return;
+    track.push({ lat: +c.latitude.toFixed(6), lng: +c.longitude.toFixed(6), ele: isFinite(c.altitude) ? Math.round(c.altitude) : null, t: pos.timestamp || Date.now() });
+    if (track.length > 5000) track.splice(0, track.length - 5000);
+    if (++sinceSave >= 5) { sinceSave = 0; LOD.store.setJSON('lodore-track', track); }
+    updateTrackUI();
+  }
+  function trackMiles() {
+    if (track.length < 2) return 0; var KX = 111319.9 * Math.cos(track[0].lat * Math.PI / 180), KY = 111132.9, tot = 0;
+    for (var i = 1; i < track.length; i++) { var dx = (track[i].lng - track[i - 1].lng) * KX, dy = (track[i].lat - track[i - 1].lat) * KY; tot += Math.hypot(dx, dy); }
+    return tot / 1609.34;
+  }
+  function buildGPX() {
+    var pts = track.map(function (p) {
+      return '  <trkpt lat="' + p.lat + '" lon="' + p.lng + '">' + (p.ele != null ? '<ele>' + p.ele + '</ele>' : '') + '<time>' + new Date(p.t).toISOString() + '</time></trkpt>';
+    }).join('\n');
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Lodore River Guide" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>Lodore 2026 — our track</name><trkseg>\n' + pts + '\n</trkseg></trk>\n</gpx>\n';
+  }
+  function exportTrack() {
+    var gpx = buildGPX(), name = 'lodore-track.gpx';
+    try {
+      var blob = new Blob([gpx], { type: 'application/gpx+xml' }), url = URL.createObjectURL(blob);
+      var a = LOD.el('a', { href: url, download: name }); document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+      LOD.toast(LOD.isIOS ? 'Track opened — choose “Save to Files” or your map app.' : 'Track downloaded: ' + name);
+    } catch (e) { LOD.openSheet({ title: 'Our track (GPX)', content: LOD.el('textarea', { class: 'lod-export-ta', readonly: true }, gpx) }); }
+  }
+  function updateTrackUI() {
+    var el = LOD.$('trackInfo'); if (!el) return;
+    if (!track.length) { el.hidden = true; return; }
+    el.hidden = false; el.querySelector('.n').textContent = track.length + ' pts · ' + trackMiles().toFixed(1) + ' mi logged';
+  }
+
+  /* ---- wake lock during Follow ---- */
+  var wl = null, wlTimer = null, wlT0 = 0;
+  function acquireWL() {
+    if (!('wakeLock' in navigator)) return;
+    navigator.wakeLock.request('screen').then(function (s) { wl = s; }).catch(function () { wl = null; });
+  }
+  function releaseWL() { try { wl && wl.release(); } catch (e) {} wl = null; clearInterval(wlTimer); }
+  function wlCountdown() {
+    var st = LOD.$('wlCount'); if (!st) return;
+    var left = Math.max(0, 30 * 60 - Math.round((Date.now() - wlT0) / 1000));
+    st.textContent = wl ? ('screen kept awake · Follow auto-ends in ' + Math.floor(left / 60) + ':' + ('0' + (left % 60)).slice(-2)) : '';
+  }
+
+  LOD.ready(function () {
+    var row = LOD.$('gpsRow'); if (!row) return;
+
+    // pace/ETA tile into the readout
+    var readout = LOD.qs('.loc-readout');
+    if (readout) readout.appendChild(LOD.el('div', { class: 'loc-tile', id: 'paceTile' }, [
+      LOD.el('div', { class: 'lab' }, 'Pace / ETA (GPS)'),
+      LOD.el('div', { class: 'val', id: 'paceVal' }, '—'),
+      LOD.el('div', { class: 'sub', id: 'paceSub' }, 'turn on Follow for live pace')
+    ]));
+
+    // battery advisory + wake-lock countdown + track controls, appended under the GPS row
+    var extras = LOD.el('div', { class: 'lod-gps-extras sans small' }, [
+      LOD.el('div', { class: 'lod-note' }, 'Follow uses GPS and auto-stops after 30 min. A single 📍 Find me tap costs almost no battery — prefer it.'),
+      LOD.el('div', { id: 'wlCount', class: 'lod-note' }, ''),
+      LOD.el('div', { id: 'coordLine', class: 'lod-note' }, ''),
+      LOD.el('div', { id: 'trackInfo', hidden: true }, [
+        LOD.el('span', { class: 'n lod-note' }, ''),
+        LOD.el('button', { class: 'lod-btn ghost', style: { marginLeft: '8px' }, onclick: exportTrack }, '⬇ Export our track (GPX)')
+      ])
+    ]);
+    row.parentNode.insertBefore(extras, row.nextSibling);
+    updateTrackUI();
+
+    // prime audio on the first GPS gesture (needed for horizon alerts on iOS)
+    ['gpsBtn', 'followBtn'].forEach(function (id) { var b = LOD.$(id); if (b) b.addEventListener('click', LOD.primeAudio); });
+    // haptic tick on manual step buttons
+    ['minusBtn', 'plusBtn'].forEach(function (id) { var b = LOD.$(id); if (b) b.addEventListener('click', function () { LOD.haptic(15); }); });
+
+    // watch Follow on/off via the button's aria-pressed to drive wake lock
+    var fb = LOD.$('followBtn');
+    if (fb) new MutationObserver(function () {
+      if (LOD.followActive()) { if (!wl) { acquireWL(); wlT0 = Date.now(); clearInterval(wlTimer); wlTimer = setInterval(wlCountdown, 1000); wlCountdown(); } }
+      else { releaseWL(); var st = LOD.$('wlCount'); if (st) st.textContent = ''; }
+    }).observe(fb, { attributes: true, attributeFilter: ['aria-pressed'] });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) releaseWL(); });
+
+    // per-fix: speed/eta, breadcrumb, coord line, haptic
+    LOD.onFix(function (pos, r, fm) {
+      var now = (pos && pos.timestamp) || Date.now(), c = pos.coords;
+      if (prev) {
+        var dt = (now - prev.ts) / 3.6e6, dmile = r.mile - prev.mile;
+        if (dt > 10 / 3600 && (c.accuracy || 999) <= Math.max(800, 200)) {
+          if (dmile >= 0 && dmile / dt <= 6) { var raw = dmile / dt; ema = ema == null ? raw : 0.85 * ema + 0.15 * raw; }
+          if (dmile > 0.005) lastProgress = now; else if (ema) ema *= 0.7;
+        }
+      } else lastProgress = now;
+      prev = { mile: r.mile, ts: now };
+      updatePace();
+      logPoint(pos, r);
+      var cl = LOD.$('coordLine'); if (cl) cl.textContent = 'GPS ' + c.latitude.toFixed(5) + ', ' + c.longitude.toFixed(5) + ' · ±' + Math.round(c.accuracy || 0) + ' m';
+      LOD.haptic([60, 40, 60]);
+    });
+    LOD.onMile(updatePace);
+  });
+})();
+
+
+/* ===== 25-safety.js ===== */
+/* ============================================================================
+   SAFETY layer — always-reachable panel + proximity alerts. 100% offline.
+   [reachable-emergency-panel][sos-position-card][nearest-help-router]
+   [fatal-hazard-pushcard][safety-quickcard][whistle-strobe-mode][horizon-line-alert]
+   Nothing here can summon help — it surfaces YOUR position + reference to relay,
+   and never implies "all clear". The river outranks this document.
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD, D = LOD.DATA;
+
+  function dirLine(targetMi, curMi) {
+    var d = targetMi - curMi, a = Math.abs(d).toFixed(1);
+    if (Math.abs(d) < 0.05) return 'here';
+    return a + ' mi ' + (d > 0 ? 'DOWNSTREAM' : 'UPSTREAM');
+  }
+
+  /* ---------- MY POSITION + NEAREST HELP + FATAL, rebuilt on open ---------- */
+  function positionBlock() {
+    var fix = LOD.bestFix();
+    var wrap = LOD.el('div', {});
+    if (fix) wrap.appendChild(LOD.coordCard(fix));
+    else wrap.appendChild(LOD.el('div', { class: 'lod-note' }, 'Set your position in the locator first.'));
+    if (LOD.hasGPS) wrap.appendChild(LOD.el('button', { class: 'lod-btn primary', style: { marginTop: '10px' }, onclick: function () { var b = LOD.$('gpsBtn'); if (b) b.click(); LOD.toast('Acquiring GPS — reopen Safety in a moment for a fresh fix.'); LOD.closeSheet(); } }, '📍 Get a fresh GPS fix'));
+    return wrap;
+  }
+
+  function helpBlock(curMi) {
+    var disp = curMi < D.DISPATCH.boundary ? D.DISPATCH.above : D.DISPATCH.below;
+    var rows = D.HELP.map(function (h) {
+      return LOD.el('div', { class: 'lod-help-row' }, [
+        LOD.el('div', { class: 'lod-help-dist' }, dirLine(h.mile, curMi)),
+        LOD.el('div', {}, [ LOD.el('b', {}, h.name), LOD.el('div', { class: 'lod-note' }, h.what) ])
+      ]);
+    });
+    return LOD.el('div', {}, [
+      LOD.el('h3', {}, 'Nearest help — by your mile'),
+      LOD.el('div', { class: 'lod-dispatch' }, [
+        LOD.el('div', { class: 'lod-note' }, '911 routing splits at ' + D.DISPATCH.boundaryName + '. You are ' + (curMi < D.DISPATCH.boundary ? 'ABOVE' : 'BELOW') + ' it — call:'),
+        LOD.el('a', { class: 'lod-dispatch-num', href: 'tel:' + disp.tel }, disp.label),
+        LOD.el('div', {}, [ LOD.el('b', {}, disp.name), ' · read aloud: ', LOD.el('span', { class: 'lod-say' }, disp.say) ])
+      ]),
+      LOD.frag(rows),
+      LOD.el('div', { class: 'lod-rulewarn', style: { marginTop: '8px', fontSize: '13px' } },
+        'These are reference distances only. A ramp is not a rescue and the radio may be unmanned. The trip leader and conditions decide; the river outranks this document.')
+    ]);
+  }
+
+  function fatalBlock(curMi) {
+    var items = (sorted || []).filter(function (l) { return l.type === 'rapid' && D.FATAL[l.anchor]; })
+      .map(function (l) {
+        var f = D.FATAL[l.anchor];
+        return LOD.el('a', { class: 'hazard lod-fatal-card', href: '#' + l.anchor, onclick: LOD.closeSheet }, [
+          LOD.el('div', {}, [ LOD.el('b', {}, f.rapid + ' · mile ' + fmt(l.mi)), '  ', LOD.el('span', { class: 'lod-note' }, dirLine(l.mi, curMi)) ]),
+          LOD.el('div', { class: 'lod-fatal-move' }, f.hazard),
+          LOD.el('div', { class: 'lod-note' }, f.why),
+          LOD.el('div', { class: 'lod-note' }, 'Scout — the river outranks this. Tap to open the full notes & diagram ›')
+        ]);
+      });
+    return LOD.el('div', {}, [ LOD.el('h3', {}, 'Fatal features on this run' ), LOD.frag(items) ]);
+  }
+
+  function evacBlock() {
+    var val = LOD.store.get('lodore-evac', '');
+    var ta = LOD.el('textarea', { class: 'lod-evac', rows: 3, placeholder: 'Sat-phone / InReach holder, group leader, vehicle plan, medical notes… (saved on this device)', oninput: function (e) { LOD.store.set('lodore-evac', e.target.value); } }, val);
+    return LOD.el('div', {}, [ LOD.el('h3', {}, 'Our group info' ), ta, LOD.el('div', { class: 'lod-note' }, 'May be stale — confirm with the trip leader. Saved only on this phone.') ]);
+  }
+
+  function openSafety() {
+    var curMi = LOD.curMile();
+    var content = LOD.el('div', {}, [
+      LOD.el('div', { class: 'lod-sos-warn' }, 'NO SIGNAL IN THE CANYON. Nobody can be called from this app. This is reference + your position to RELAY when you reach comms (radio / satellite messenger). Pull to an eddy, scout, and read the water — the river outranks this document.'),
+      LOD.el('h3', {}, 'My position — to relay'),
+      positionBlock(),
+      helpBlock(curMi),
+      fatalBlock(curMi),
+      LOD.el('div', { class: 'lod-sos-actions' }, [
+        LOD.el('button', { class: 'lod-btn', onclick: openQuickCard }, '🖐 Signals & first-aid'),
+        LOD.el('button', { class: 'lod-btn', onclick: openSignal }, '🔦 Signal mode')
+      ]),
+      evacBlock()
+    ]);
+    LOD.openSheet({ title: '🛟 Safety / relay', content: content, variant: 'safety' });
+  }
+
+  /* ---------- signals & first-aid quick card ---------- */
+  function openQuickCard() {
+    var sig = function (label, desc) { return LOD.el('div', { class: 'lod-sig' }, [ LOD.el('b', {}, label), LOD.el('span', {}, desc) ]); };
+    var content = LOD.el('div', {}, [
+      LOD.el('div', { class: 'lod-memjog' }, 'MEMORY JOG ONLY — not first-aid training. Defer to the group’s WFR-trained members, the first-aid kit, and a real responder. The river outranks this card.'),
+      LOD.el('h3', {}, 'River hand signals'),
+      sig('STOP', 'arm/paddle held horizontal — do NOT proceed.'),
+      sig('ALL-CLEAR / GO', 'paddle or arm vertical overhead, OR point to the GOOD line. Point-positive: point where you WANT them to go, never at the danger.'),
+      sig('HELP / EMERGENCY', 'three long whistle blasts + wave both arms overhead.'),
+      sig('ARE YOU OK? / I’M OK', 'tap the top of your head; the other repeats it back.'),
+      sig('EDDY OUT', 'point to the eddy / bank you want boats to pull into.'),
+      LOD.el('div', { class: 'lod-note' }, 'Confirm your group’s exact signals at the put-in briefing — conventions vary by outfitter.'),
+      LOD.el('h3', {}, 'Whistle'),
+      LOD.el('p', {}, [ LOD.el('b', {}, '3 blasts = EMERGENCY.' ), ' 1 or 2 blasts vary by group — confirm at the put-in.' ]),
+      LOD.el('h3', {}, 'Cold-water immersion (1-10-1)'),
+      LOD.el('p', {}, 'Snowmelt water: ~1 minute to control the gasp reflex, ~10 minutes of meaningful movement, ~1 hour before unconsciousness. Get onto a boat or to shore FAST, keep your PFD ON, and watch for the after-drop once out.'),
+      LOD.el('h3', {}, 'Unresponsive swimmer'),
+      LOD.el('p', {}, 'Drowning is a breathing problem: rescue breaths first, then CPR — and hand off to trained responders immediately. Severe bleeding: hard direct pressure.'),
+      LOD.el('h3', {}, 'The one rule'),
+      LOD.el('p', { class: 'lod-rulewarn' }, 'Point where you want them to go — never at the hazard.')
+    ]);
+    LOD.openSheet({ title: '🖐 Signals & first-aid', content: content });
+  }
+
+  /* ---------- signal mode (strobe + whistle + optional torch) ---------- */
+  var sigStop = null;
+  function openSignal() {
+    var flashEl, torchTrack = null, t0 = Date.now(), raf = null;
+    var content = LOD.el('div', {}, [
+      LOD.el('div', { class: 'lod-memjog' }, 'BACKUP ONLY — your pealess whistle, PFD, and signal mirror come first; a phone does not carry over whitewater. Set your screen brightness to MAX. Flashing light — caution if photosensitive. Drains battery fast; auto-stops in 3 minutes.'),
+      LOD.el('div', { class: 'lod-signal-btns' }, [
+        LOD.el('button', { class: 'lod-btn danger', onclick: start }, '▶ Start SOS signal'),
+        LOD.el('button', { class: 'lod-btn', onclick: stop }, '■ Stop')
+      ])
+    ]);
+    LOD.openSheet({ title: '🔦 Signal mode', content: content, onClose: stop });
+
+    function start() {
+      LOD.primeAudio();
+      flashEl = LOD.el('div', { class: 'lod-strobe' });
+      document.body.appendChild(flashEl);
+      // SOS morse: . . .  - - -  . . .  (unit ~180ms)
+      var U = 180, seq = [], on = [1,1,1,3,3,3,1,1,1], k;
+      var t = 0; for (k = 0; k < on.length; k++) { seq.push([t, true]); t += on[k] * U; seq.push([t, false]); t += U; if (k === 2 || k === 5) t += 2 * U; }
+      var period = t + 6 * U, start0 = Date.now();
+      // torch (Android Chrome only)
+      tryTorch(function (track) { torchTrack = track; });
+      function tick() {
+        var el = Date.now() - start0, ph = el % period, state = false;
+        for (k = 0; k < seq.length; k++) { if (ph >= seq[k][0]) state = seq[k][1]; }
+        flashEl.style.background = state ? '#fff' : '#000';
+        if (torchTrack) setTorch(torchTrack, state);
+        if (state && (el % period) < 40) LOD.beep(1800, 140, 'sine', 0.2);
+        if (Date.now() - t0 > 180000) { stop(); return; }
+        raf = requestAnimationFrame(tick);
+      }
+      tick();
+      LOD.haptic([300, 120, 300, 120, 300]);
+    }
+    function stop() {
+      if (raf) cancelAnimationFrame(raf); raf = null;
+      if (flashEl && flashEl.parentNode) flashEl.parentNode.removeChild(flashEl); flashEl = null;
+      if (torchTrack) { try { setTorch(torchTrack, false); torchTrack.stop(); } catch (e) {} torchTrack = null; }
+    }
+    sigStop = stop;
+  }
+  function tryTorch(cb) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof window.ImageCapture === 'undefined') return;
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (stream) {
+      var track = stream.getVideoTracks()[0], caps = track.getCapabilities ? track.getCapabilities() : {};
+      if (caps && caps.torch) cb(track); else track.stop();
+    }).catch(function () {});
+  }
+  function setTorch(track, on) { try { track.applyConstraints({ advanced: [{ torch: on }] }); } catch (e) {} }
+
+  /* ---------- fatal-hazard pushcard in the readout (manual OR GPS) ---------- */
+  function updatePushcard(m) {
+    var host = LOD.$('fatalCard');
+    if (!host) { var tile = LOD.qs('.loc-tile.rapid-next'); if (!tile) return; host = LOD.el('div', { id: 'fatalCard' }); tile.parentNode.insertBefore(host, tile.nextSibling); }
+    var nextR = (sorted || []).find(function (l) { return l.type === 'rapid' && l.mi > m - 0.05 && D.FATAL[l.anchor]; });
+    if (!nextR || nextR.mi - m > 3) { host.innerHTML = ''; host.hidden = true; return; }
+    var f = D.FATAL[nextR.anchor];
+    host.hidden = false; host.innerHTML = '';
+    host.appendChild(LOD.el('a', { class: 'hazard lod-fatal-card', href: '#' + nextR.anchor }, [
+      LOD.el('b', {}, '⚠ FATAL FEATURE — ' + f.rapid + ' · ' + dirLine(nextR.mi, m)),
+      LOD.el('div', { class: 'lod-fatal-move' }, f.hazard),
+      LOD.el('div', { class: 'lod-note' }, 'Scout — the river outranks this. Tap for the full notes & diagram ›')
+    ]));
+  }
+
+  /* ---------- horizon-line alerts (Follow only, visual-first) ---------- */
+  var armed = {}; // anchor -> highest threshold already fired
+  function hazBanner() { var b = LOD.$('lodHazBanner'); if (!b) { b = LOD.el('div', { id: 'lodHazBanner', role: 'alert' }); document.body.appendChild(b); } return b; }
+  function checkAlerts(m) {
+    if (!LOD.followActive()) return;
+    (sorted || []).forEach(function (l) {
+      if (l.type !== 'rapid') return;
+      var c = l.cls || '', hard = /III|IV|V/.test(c) || D.FATAL[l.anchor];
+      if (!hard) return;
+      var d = l.mi - m;
+      if (d < -0.05) { armed[l.anchor] = 0; return; }        // passed → re-arm
+      var lvl = d <= 0.35 ? 2 : d <= 0.6 ? 1 : 0;
+      if (lvl > (armed[l.anchor] || 0)) {
+        armed[l.anchor] = lvl; fire(l, d, lvl);
+      }
+    });
+  }
+  function fire(l, d, lvl) {
+    var f = D.FATAL[l.anchor];
+    var b = hazBanner();
+    b.className = lvl === 2 ? 'strong' : '';
+    b.innerHTML = '';
+    b.appendChild(LOD.el('div', { class: 'lod-haz-main' }, '▲ HORIZON LINE · ' + fmt(d) + ' mi · ' + l.name.replace(/ Rapid$/, '') + ' ' + (l.cls || '')));
+    if (l.scout || f) b.appendChild(LOD.el('div', { class: 'lod-haz-sub' }, (l.scout && l.scout !== '—' ? 'scout ' + (l.scout === 'L' ? 'LEFT' : 'RIGHT') + ' · ' : '') + (f ? f.hazard : 'scout and read the water')));
+    b.appendChild(LOD.el('div', { class: 'lod-haz-note' }, 'A bonus nudge on top of eyes-on-the-water. GPS drops between the walls and Follow stops when the screen locks — silence is NOT “all clear”. The horizon line is the truth; scout it.'));
+    b.appendChild(LOD.el('button', { class: 'lod-haz-x', 'aria-label': 'Dismiss', onclick: function () { b.hidden = true; } }, '×'));
+    b.hidden = false;
+    if (lvl === 2) { LOD.beep(660, 180); setTimeout(function () { LOD.beep(880, 220); }, 220); LOD.haptic([80, 50, 80, 50, 160]); }
+    else { LOD.beep(560, 120); LOD.haptic([80, 50, 80]); }
+  }
+
+  LOD.ready(function () {
+    // floating Safety button (opposite side from the thumb dock, above it)
+    var fab = LOD.el('button', { id: 'lodSafetyFab', class: 'lod-safety-fab', 'aria-label': 'Safety & relay info', onclick: openSafety }, [ LOD.el('span', { class: 'ico' }, '🛟'), LOD.el('span', { class: 'lbl' }, 'SAFETY') ]);
+    document.body.appendChild(fab);
+    LOD.navBtn('🛟 Safety', openSafety, { cls: 'safety', title: 'Safety & relay info' });
+    LOD.registerTool({ icon: '🛟', label: 'Safety / relay', desc: 'Coordinates, nearest help, signals', onClick: openSafety });
+    LOD.registerTool({ icon: '🖐', label: 'Signals & first-aid', desc: 'Hand signals, whistle, cold water', onClick: openQuickCard });
+
+    LOD.onMile(function (m) { updatePushcard(m); checkAlerts(m); });
+  });
+})();
+
+
+/* ===== 30-ia.js ===== */
+/* ============================================================================
+   INFORMATION ARCHITECTURE — date-aware Today, scrollspy nav, Day-Focus mode.
+   [today-auto-detect][scrollspy-nav][day-focus-mode]  All offline, DOM/CSS only.
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD, D = LOD.DATA;
+
+  function midnight(dt) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime(); }
+  function todayIdx() {
+    var now = midnight(new Date());
+    for (var i = 0; i < DAYS.length; i++) { var d = D.parseTripDate(DAYS[i].date); if (d && midnight(d) === now) return i; }
+    return -1;
+  }
+  function daysUntilStart() {
+    var d0 = D.parseTripDate(DAYS[0].date), dN = D.parseTripDate(DAYS[DAYS.length - 1].date);
+    if (!d0) return null; var now = midnight(new Date());
+    if (now < midnight(d0)) return Math.round((midnight(d0) - now) / 864e5);
+    if (now > midnight(dN)) return -1; return 0;
+  }
+
+  /* ---------- Day-Focus ---------- */
+  var focusDay = null;
+  function focusSummary(n) {
+    var day = DAYS[n - 1];
+    var rapids = (RAPID_ROWS || []).filter(function (r) { return r[3] === n; });
+    var feats = (LM || []).filter(function (l) { return l.mi >= day.from - 0.01 && l.mi <= day.to + 0.01 && (l.type === 'hike' || l.type === 'water' || l.type === 'lunch'); });
+    var curDay = dayOf(LOD.curMile()).n;
+    var card = LOD.el('div', { class: 'lod-focus-card' }, [
+      LOD.el('div', { class: 'lod-focus-head' }, [ LOD.el('b', {}, 'DAY ' + n + ' — today’s run'), LOD.el('span', { class: 'lod-note' }, day.date + ' · miles ' + day.from + '→' + day.to + ' · camp ' + day.camp) ]),
+      curDay !== n ? LOD.el('div', { class: 'lod-rulewarn' }, 'Heads up: your position is in Day ' + curDay + ' water — focus is on Day ' + n + '.') : null,
+      rapids.length ? LOD.el('div', { class: 'lod-focus-rapids' }, rapids.map(function (r) {
+        var cls = /IV|III\+/.test(r[2]) ? 'c4' : /III/.test(r[2]) ? 'c3' : 'c2';
+        return LOD.el('a', { class: 'lod-focus-rap', href: '#' + r[6] }, [ LOD.el('span', { class: 'badge ' + cls }, r[2]), LOD.el('b', {}, r[1]), LOD.el('span', { class: 'lod-note' }, 'mi ' + r[0] + ' · ' + r[5]) ]);
+      })) : LOD.el('div', { class: 'lod-note' }, 'No rated rapids today — read & run / flatwater.'),
+      feats.length ? LOD.el('div', { class: 'lod-note', style: { marginTop: '6px' } }, 'Stops: ' + feats.map(function (l) { return l.name.split('—')[0].trim() + ' (' + fmt(l.mi) + ')'; }).join(' · ')) : null,
+      LOD.el('div', { class: 'lod-rulewarn', style: { marginTop: '6px', fontSize: '12.5px' } }, 'Scout and read the water on the day — the river outranks this document.')
+    ]);
+    return card;
+  }
+  function setFocus(n) {
+    focusDay = n;
+    LOD.qsa('section.day').forEach(function (s) { s.classList.remove('lod-focused'); });
+    var old = LOD.$('lodFocusCard'); if (old) old.remove();
+    if (n) {
+      document.body.classList.add('lod-focus');
+      var sec = LOD.$('day' + n); if (sec) { sec.classList.add('lod-focused'); var card = focusSummary(n); card.id = 'lodFocusCard'; var wrap = sec.querySelector('.wrap'); wrap.insertBefore(card, wrap.firstChild.nextSibling); }
+      LOD.store.set('lodore-focus', String(n));
+    } else { document.body.classList.remove('lod-focus'); LOD.store.remove('lodore-focus'); }
+    var btn = LOD.$('lodFocusBtn'); if (btn) btn.textContent = n ? '✕ Show full guide' : '▸ Focus today only';
+  }
+  function toggleFocus() {
+    if (focusDay) { setFocus(null); return; }
+    var live = LOD.confirmed && LOD.followActive();
+    setFocus(live ? dayOf(LOD.curMile()).n : (todayIdx() >= 0 ? todayIdx() + 1 : dayOf(LOD.curMile()).n));
+    var sec = LOD.$('day' + focusDay); if (sec) sec.scrollIntoView();
+  }
+  // if a hidden day is targeted while focused, switch focus to it
+  function dayOfHash(h) {
+    var m = /^#day([1-5])$/.exec(h); if (m) return +m[1];
+    if (RAPID_ROWS) { var row = RAPID_ROWS.filter(function (r) { return r[6] === h.slice(1); })[0]; if (row) return row[3]; }
+    return null;
+  }
+
+  /* ---------- Today banner + badges ---------- */
+  function buildToday() {
+    var idx = todayIdx();
+    var bar = LOD.el('div', { id: 'lodTodayBar' });
+    if (idx >= 0) {
+      var d = DAYS[idx], dd = D.parseTripDate(d.date);
+      var dateStr = dd ? dd.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : d.date;
+      bar.appendChild(LOD.el('span', {}, '📅 Today is Day ' + d.n + ' — ' + d.camp + ' (' + dateStr + ').'));
+      bar.appendChild(LOD.el('button', { class: 'lod-btn ghost', onclick: function () { var s = LOD.$('day' + d.n); if (s) s.scrollIntoView(); } }, 'Jump to today'));
+      bar.appendChild(LOD.el('button', { id: 'lodFocusBtn', class: 'lod-btn ghost', onclick: toggleFocus }, '▸ Focus today only'));
+      // badge the section + nav
+      var sec = LOD.$('day' + d.n); if (sec) { var h2 = sec.querySelector('h2'); if (h2) h2.appendChild(LOD.el('span', { class: 'lod-today-badge', title: dateStr }, 'TODAY')); }
+      var nav = LOD.qs('nav.topnav a[href="#day' + d.n + '"]'); if (nav) nav.classList.add('lod-today-nav');
+    } else {
+      var du = daysUntilStart();
+      bar.appendChild(LOD.el('span', {}, du === -1 ? '📅 Trip complete — hope Lodore was kind.' : du === 0 ? '📅 Trip day!' : '📅 Gates of Lodore launches in ' + du + ' day' + (du === 1 ? '' : 's') + ' (Sun Aug 2).'));
+      bar.appendChild(LOD.el('button', { id: 'lodFocusBtn', class: 'lod-btn ghost', onclick: toggleFocus }, '▸ Focus a day'));
+    }
+    bar.appendChild(LOD.el('button', { class: 'lod-today-x', 'aria-label': 'Dismiss', onclick: function () { bar.remove(); }, html: '&times;' }));
+    var mast = LOD.qs('header.masthead'); if (mast) mast.parentNode.insertBefore(bar, mast.nextSibling);
+  }
+
+  /* ---------- scrollspy ---------- */
+  function scrollspy() {
+    if (!('IntersectionObserver' in window)) return;
+    var links = {}; LOD.qsa('nav.topnav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var lastId = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) lastId = e.target.id; });
+      Object.keys(links).forEach(function (id) { links[id].classList.toggle('lod-active', id === lastId); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(links).forEach(function (id) { var el = LOD.$(id); if (el) io.observe(el); });
+  }
+
+  LOD.ready(function () {
+    buildToday();
+    scrollspy();
+    var saved = parseInt(LOD.store.get('lodore-focus', ''), 10);
+    if (saved >= 1 && saved <= 5) setFocus(saved);
+    window.addEventListener('hashchange', function () {
+      if (!focusDay) return; var n = dayOfHash(location.hash);
+      if (n && n !== focusDay) setFocus(n);
+    });
+    LOD.registerTool({ icon: '📅', label: 'Focus today', desc: 'Collapse to just today’s water', onClick: toggleFocus });
+  });
+})();
+
+
+/* ===== 40-pwa.js ===== */
+/* ============================================================================
+   PWA RELIABILITY — honest "saved for offline" badge, precache progress,
+   clean update flow, eviction nudge, single-file integrity self-check.
+   [offline-ready-badge][precache-progress][clean-sw-update-flow]
+   [ios-eviction-guard][integrity-selfcheck-filecopy]
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+  var chip, lastStatus = null;
+
+  function setChip(state, text) { if (!chip) return; chip.dataset.state = state; chip.querySelector('.t').textContent = text; }
+
+  function askStatus(cb) {
+    if (!('serviceWorker' in navigator)) return cb(null);
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      var sw = navigator.serviceWorker.controller || (reg && reg.active);
+      if (!sw) return cb(null);
+      var called = false, done = function (d) { if (!called) { called = true; cb(d); } };
+      var ch = new MessageChannel();
+      ch.port1.onmessage = function (ev) { done(ev.data); };
+      try { sw.postMessage({ type: 'STATUS' }, [ch.port2]); } catch (e) { return done(null); }
+      setTimeout(function () { done(null); }, 3000);
+    }).catch(function () { cb(null); });
+  }
+
+  function refresh() {
+    if (LOD.isFileProto || !('serviceWorker' in navigator) || !('caches' in window)) {
+      setChip('file', 'Single-file copy'); return;
+    }
+    askStatus(function (s) {
+      if (!s) { setChip('amber', 'Checking…'); return; }
+      lastStatus = s;
+      if (s.allPresent) {
+        setChip('green', 'Saved for offline ✓');
+        LOD.store.setJSON('lodore-offline-verified', { ts: Date.now(), allPresent: true });
+        LOD.store.set('lodore-evict-strike', '0');
+      } else {
+        // eviction detection: was fully saved before, now isn't → strike (needs 2 to warn)
+        var prev = LOD.store.getJSON('lodore-offline-verified', null);
+        if (prev && prev.allPresent) {
+          var strike = (parseInt(LOD.store.get('lodore-evict-strike', '0'), 10) || 0) + 1;
+          LOD.store.set('lodore-evict-strike', String(strike));
+          setChip(strike >= 2 ? 'red' : 'amber', strike >= 2 ? 'Re-save when online' : 'Saving… ' + s.present + '/' + s.total);
+        } else setChip('amber', 'Saving… ' + s.present + '/' + s.total);
+      }
+    });
+  }
+
+  /* ---- integrity self-check (mostly for the saved .html copy) ---- */
+  function integrity() {
+    var eof = window.__LODORE_EOF__ === true;
+    var counts = (typeof RIVER !== 'undefined' && RIVER.length === 378) && (typeof LM !== 'undefined' && LM.length === 51) &&
+      (typeof RAPID_ROWS !== 'undefined' && RAPID_ROWS.length === 17) && (typeof DAYS !== 'undefined' && DAYS.length === 5) &&
+      (typeof DIAGRAMS !== 'undefined' && Object.keys(DIAGRAMS).length === 17);
+    var imgsOk = true;
+    LOD.qsa('section img').forEach(function (im) { if (im.complete && im.naturalWidth === 0) imgsOk = false; });
+    return { eof: eof, counts: counts, imgsOk: imgsOk, ok: eof && counts };
+  }
+
+  /* ---- details sheet ---- */
+  function openDetails() {
+    var body = LOD.el('div', {});
+    if (LOD.isFileProto) {
+      body.appendChild(LOD.el('p', {}, 'This is the saved single-file copy — it is self-contained and needs no install. Everything except the live GPS “Find me” button works offline from this one file.'));
+      var ig = integrity();
+      body.appendChild(LOD.el('div', { class: ig.ok ? 'lod-ok' : 'lod-bad' },
+        ig.ok ? 'Self-check: complete ✓ (all data & script present)' : 'Self-check: INCOMPLETE — this saved copy looks truncated or corrupted. Re-download before the canyon.'));
+      body.appendChild(LOD.el('ul', { class: 'lod-note' }, [
+        LOD.el('li', {}, 'script ran to end: ' + (ig.eof ? '✓' : '✗')),
+        LOD.el('li', {}, 'data tables complete: ' + (ig.counts ? '✓' : '✗')),
+        LOD.el('li', {}, 'images loaded: ' + (ig.imgsOk ? '✓' : '✗'))
+      ]));
+    } else {
+      var s = lastStatus;
+      body.appendChild(LOD.el('p', {}, s && s.allPresent ? 'All app files are saved in your phone’s cache — safe to lose signal. This verifies saved bytes only, not GPS or scouting.' : 'Not all files are cached yet. Stay on wifi/signal until this reads “saved”, then you can go off-grid.'));
+      if (s) {
+        body.appendChild(LOD.el('ul', { class: 'lod-note' }, s.items.map(function (it) { return LOD.el('li', {}, (it.ok ? '✓ ' : '✗ ') + it.url); })));
+        body.appendChild(LOD.el('div', { class: 'lod-note' }, 'Cached: ' + (s.bytes / 1048576).toFixed(2) + ' MB · version ' + s.version));
+      }
+      var prev = LOD.store.getJSON('lodore-offline-verified', null);
+      if (prev && prev.ts) body.appendChild(LOD.el('div', { class: 'lod-note' }, 'Last verified offline-ready: ' + new Date(prev.ts).toLocaleString()));
+      if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(function (p) {
+        body.appendChild(LOD.el('div', { class: 'lod-note' }, 'Persistent storage: ' + (p ? 'granted (eviction-resistant)' : 'not granted (iOS may clear it — reopen on wifi the morning you leave)')));
+      });
+      if (LOD.isIOS && !LOD.isStandalone) body.appendChild(LOD.el('div', { class: 'lod-note', style: { marginTop: '8px' } }, [
+        'On iPhone, install for durable offline: Share → Add to Home Screen, then open it once. ',
+        LOD.el('a', { href: '#install-card', onclick: LOD.closeSheet }, 'Install steps ›')
+      ]));
+      body.appendChild(LOD.el('button', { class: 'lod-btn', style: { marginTop: '10px' }, onclick: function () { refresh(); LOD.closeSheet(); setTimeout(openDetails, 300); } }, 'Re-check'));
+    }
+    LOD.openSheet({ title: 'Offline status', content: body });
+  }
+
+  /* ---- update flow ---- */
+  function wireUpdates() {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (!reg) return;
+      function offer() { if (reg.waiting && navigator.serviceWorker.controller) toastUpdate(reg); }
+      offer();
+      reg.addEventListener('updatefound', function () {
+        var nw = reg.installing; if (!nw) return;
+        nw.addEventListener('statechange', function () {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) toastUpdate(reg);
+          if (nw.state === 'activated') refresh();
+        });
+      });
+    });
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (reloaded) return; reloaded = true; location.reload(); });
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      var d = e.data || {};
+      if (d.type === 'PRECACHE') { setChip('amber', d.error ? 'Save error' : 'Saving… ' + d.done + '/' + d.total); if (d.done === d.total) setTimeout(refresh, 400); }
+    });
+  }
+  function toastUpdate(reg) {
+    LOD.toast('New river-guide version ready.', { timeout: 0, actionLabel: 'Update', action: function () { if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } });
+  }
+
+  LOD.ready(function () {
+    chip = LOD.el('button', { id: 'lodOfflineChip', class: 'lod-offchip', 'aria-live': 'polite', onclick: openDetails, title: 'Offline status' }, [
+      LOD.el('span', { class: 'dot' }), LOD.el('span', { class: 't' }, '…')
+    ]);
+    LOD.addNav(chip, { before: true });
+    LOD.registerTool({ icon: '📶', label: 'Offline status', desc: 'Is it safe to lose signal?', onClick: openDetails });
+    refresh();
+    wireUpdates();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', refresh);
+  });
+})();
+
+
+/* ===== 50-journal.js ===== */
+/* ============================================================================
+   JOURNAL + MARK-PASSED + EXPORT/IMPORT
+   [position-journal][journal-photos hook][mark-passed-progress-ring][export-trip-log][import-trip-log:data]
+   All localStorage; durable-export is the real backup (iOS evicts storage).
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+  var JKEY = 'lodore-journal', PKEY = 'lodore-passed';
+
+  /* ---------------- Journal ---------------- */
+  function entries() { return LOD.store.getJSON(JKEY, []) || []; }
+  function saveEntries(a) { LOD.store.setJSON(JKEY, a); }
+  LOD.journalAdd = function (text, extra) {
+    var m = LOD.curMile(), d = dayOf(m);
+    var e = { id: 'j' + Date.now() + Math.floor((performance.now && performance.now() || 0) % 1000), mile: m, day: d.n, date: d.date, ts: Date.now(),
+      source: (LOD.followActive() && LOD.confirmed) ? 'gps' : 'manual', text: (text || '').slice(0, 2000) };
+    if (extra) for (var k in extra) e[k] = extra[k];
+    var a = entries(); a.push(e); saveEntries(a); return e;
+  };
+
+  function renderJournalList(host) {
+    host.innerHTML = '';
+    var a = entries().slice().sort(function (x, y) { return y.ts - x.ts; });
+    if (!a.length) { host.appendChild(LOD.el('div', { class: 'lod-note' }, 'No notes yet. Tap “Add note here” to log wildlife, camp beta, a memory — stamped to your mile.')); return; }
+    var byDay = {};
+    a.forEach(function (e) { (byDay[e.day] = byDay[e.day] || []).push(e); });
+    Object.keys(byDay).sort(function (x, y) { return x - y; }).forEach(function (dn) {
+      host.appendChild(LOD.el('div', { class: 'lod-journal-day' }, 'Day ' + dn + ' · ' + (DAYS[dn - 1] ? DAYS[dn - 1].date : '')));
+      byDay[dn].forEach(function (e) {
+        var row = LOD.el('div', { class: 'lod-journal-entry' }, [
+          LOD.el('div', { class: 'lod-journal-meta' }, [
+            LOD.el('b', {}, (e.source === 'manual' ? '~' : '') + 'mile ' + fmt(e.mile)),
+            LOD.el('span', { class: 'lod-note' }, ' · ' + new Date(e.ts).toLocaleString([], { hour: '2-digit', minute: '2-digit', month: 'short', day: 'numeric' })),
+            e.photo ? LOD.el('span', { class: 'lod-note' }, ' · 📷') : null
+          ]),
+          LOD.el('div', { class: 'lod-journal-text' }, e.text),
+          LOD.el('div', { class: 'lod-journal-btns' }, [
+            LOD.el('button', { class: 'lod-btn ghost', title: 'Set my position to this mile', onclick: function () { window.setMile(e.mile); LOD.closeSheet(); } }, '◎ here'),
+            LOD.el('button', { class: 'lod-btn ghost', onclick: function () { var arr = entries().filter(function (z) { return z.id !== e.id; }); saveEntries(arr); if (LOD.photoDelete) LOD.photoDelete(e.id); renderJournalList(host); } }, 'Delete')
+          ])
+        ]);
+        if (e.photo && LOD.photoThumb) LOD.photoThumb(e.id, row);
+        host.appendChild(row);
+      });
+    });
+  }
+  function journalText() {
+    var a = entries().slice().sort(function (x, y) { return x.ts - y.ts; });
+    var out = '# Lodore 2026 — trip journal\n\n';
+    a.forEach(function (e) { out += '- Day ' + e.day + ' · ' + (e.source === 'manual' ? '~' : '') + 'mile ' + fmt(e.mile) + ' · ' + new Date(e.ts).toLocaleString() + '\n  ' + e.text.replace(/\n/g, '\n  ') + '\n'; });
+    return out;
+  }
+  function openJournal() {
+    var list = LOD.el('div', { class: 'lod-journal-list' });
+    var ta = LOD.el('textarea', { class: 'lod-journal-input', rows: 3, placeholder: 'Note at mile ' + fmt(LOD.curMile()) + '…' });
+    var photoBtn = LOD.photoPicker ? LOD.photoPicker() : null;
+    var add = LOD.el('button', { class: 'lod-btn primary', onclick: function () {
+      var t = ta.value.trim(); if (!t) { LOD.toast('Write a note first.'); return; }
+      var e = LOD.journalAdd(t);
+      if (photoBtn && photoBtn._file && LOD.photoSave) LOD.photoSave(e.id, photoBtn._file, function () { e.photo = 1; var a = entries(); a[a.length - 1] = e; saveEntries(a); renderJournalList(list); });
+      ta.value = ''; if (photoBtn) photoBtn._file = null; renderJournalList(list);
+      LOD.haptic(20);
+    } }, '＋ Add note here');
+    var content = LOD.el('div', {}, [
+      LOD.el('div', { class: 'lod-note' }, 'Notes are stamped with your current mile & day, saved on this phone. Export at camp each night — phone storage can be cleared.'),
+      ta, LOD.el('div', { class: 'lod-journal-add' }, [add, photoBtn].filter(Boolean)),
+      LOD.el('div', { style: { margin: '8px 0' } }, [ LOD.el('button', { class: 'lod-btn ghost', onclick: function () { deliverText('lodore-journal.md', journalText()); } }, '⬇ Export journal') ]),
+      list
+    ]);
+    renderJournalList(list);
+    LOD.openSheet({ title: '📓 Trip journal', content: content });
+  }
+
+  /* ---------------- Mark passed ---------------- */
+  function passed() { return LOD.store.getJSON(PKEY, {}) || {}; }
+  function togglePassed(anchor, on) { var p = passed(); if (on) p[anchor] = 1; else delete p[anchor]; LOD.store.setJSON(PKEY, p); updateTally(); }
+  function tallyText() {
+    var p = passed(), ran = (RAPID_ROWS || []).filter(function (r) { return p[r[6]]; }).length;
+    var far = 0; (sorted || []).forEach(function (l) { if (p[l.anchor] && l.mi > far) far = l.mi; });
+    return ran + ' of ' + (RAPID_ROWS || []).length + ' rapids marked · ' + far.toFixed(1) + ' mi behind you';
+  }
+  function updateTally() { var el = LOD.$('lodTally'); if (el) el.querySelector('.t').textContent = tallyText(); }
+  function decorateRapids() {
+    var p = passed();
+    LOD.qsa('.rapid[id]').forEach(function (card) {
+      var anchor = card.id, head = card.querySelector('.rapid-head'); if (!head || head.querySelector('.lod-ran')) return;
+      var btn = LOD.el('button', { class: 'lod-ran' + (p[anchor] ? ' on' : ''), 'aria-pressed': p[anchor] ? 'true' : 'false', title: 'Mark this rapid as run (personal tally)', onclick: function () {
+        var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false'); this.classList.toggle('on', on); togglePassed(anchor, on); LOD.haptic(15);
+      } }, '✓ ran');
+      head.appendChild(btn);
+    });
+  }
+
+  /* ---------------- Export / Import all state ---------------- */
+  function deliverText(filename, text) {
+    var box = LOD.el('textarea', { class: 'lod-export-ta', readonly: true }, text);
+    var actions = LOD.el('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap', margin: '8px 0' } }, [
+      LOD.el('button', { class: 'lod-btn', onclick: function () { box.select(); try { document.execCommand('copy'); LOD.toast('Copied to clipboard.'); } catch (e) {} } }, 'Select all & copy'),
+      LOD.el('button', { class: 'lod-btn', onclick: function () {
+        try { var b = new Blob([text], { type: 'text/plain' }), u = URL.createObjectURL(b), a = LOD.el('a', { href: u, download: filename }); document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 800); }
+        catch (e) { LOD.toast('Use “Select all & copy” instead.', { warn: true }); }
+      } }, '⬇ Download')
+    ]);
+    LOD.openSheet({ title: 'Export', content: LOD.el('div', {}, [ LOD.el('div', { class: 'lod-note' }, 'On iPhone the copy button is the reliable path; Download may open a new tab.'), actions, box ]) });
+  }
+  function exportAll() {
+    var keys = {};
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('lodore-') === 0) keys[k] = localStorage.getItem(k); } } catch (e) {}
+    var payload = { v: 1, app: 'lodore-2026', exportedAt: new Date().toISOString(), keys: keys };
+    deliverText('lodore-trip-data.json', JSON.stringify(payload, null, 2));
+  }
+  function importAll() {
+    var ta = LOD.el('textarea', { class: 'lod-export-ta', placeholder: 'Paste exported trip-data JSON here…' });
+    var file = LOD.el('input', { type: 'file', accept: 'application/json,.json', onchange: function (e) { var f = e.target.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { ta.value = rd.result; }; rd.readAsText(f); } });
+    var apply = LOD.el('button', { class: 'lod-btn primary', onclick: function () {
+      var obj; try { obj = JSON.parse(ta.value); } catch (e) { LOD.toast('That is not valid JSON.', { warn: true }); return; }
+      if (!obj || !obj.keys) { LOD.toast('No “keys” found in that file.', { warn: true }); return; }
+      Object.keys(obj.keys).forEach(function (k) { if (k.indexOf('lodore-') === 0) LOD.store.set(k, obj.keys[k]); });
+      LOD.toast('Imported — reloading…'); setTimeout(function () { location.reload(); }, 700);
+    } }, 'Import & reload');
+    LOD.openSheet({ title: 'Import trip data', content: LOD.el('div', {}, [ LOD.el('div', { class: 'lod-note' }, 'Load a previously-exported .json file, or paste it. This overwrites matching data on this device.'), file, ta, apply ]) });
+  }
+  LOD.exportAll = exportAll; LOD.importAll = importAll;
+
+  LOD.ready(function () {
+    decorateRapids();
+    // trip-progress tally under the Rapids Index heading
+    var idx = LOD.$('rapids-index');
+    if (idx) {
+      var wrap = idx.querySelector('.wrap') || idx;
+      var tally = LOD.el('div', { id: 'lodTally', class: 'lod-tally sans' }, [
+        LOD.el('span', { class: 't' }, tallyText()),
+        LOD.el('button', { class: 'lod-btn ghost', onclick: function () { if (confirm('Clear all “ran” marks?')) { LOD.store.remove(PKEY); LOD.qsa('.lod-ran.on').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }); updateTally(); } } }, 'Reset'),
+        LOD.el('div', { class: 'lod-note' }, 'A personal tally — marks may not persist and never override “scout and read the water on the day”.')
+      ]);
+      var head = wrap.querySelector('.section-head'); if (head) head.parentNode.insertBefore(tally, head.nextSibling); else wrap.insertBefore(tally, wrap.firstChild);
+    }
+    LOD.registerTool({ icon: '📓', label: 'Trip journal', desc: 'Position-stamped notes & photos', onClick: openJournal });
+    LOD.registerTool({ icon: '⬇️', label: 'Export trip data', desc: 'Back up journal, marks, checklists', onClick: exportAll });
+    LOD.registerTool({ icon: '⬆️', label: 'Import trip data', desc: 'Restore from a backup file', onClick: importAll });
+  });
+})();
+
+
+/* ===== 52-checklists.js ===== */
+/* ============================================================================
+   CHECKLISTS [checklists-packing-chores] — packing, put-in ranger check,
+   per-day camp chores. Self-contained; localStorage per item; try/catch safe.
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+
+  function ckey(listId, i) { return 'lodore-check:' + listId + ':' + i; }
+  function makeList(listId, items, opts) {
+    opts = opts || {};
+    var ul = LOD.el('ul', { class: 'lod-check' });
+    items.forEach(function (it, i) {
+      var checked = LOD.store.get(ckey(listId, i), '') === '1';
+      var cb = LOD.el('input', { type: 'checkbox', checked: checked ? true : false, onchange: function (e) { LOD.store.set(ckey(listId, i), e.target.checked ? '1' : '0'); LOD.haptic(12); } });
+      var kids = [cb, LOD.el('span', {}, it)];
+      if (opts.assignee) {
+        var who = LOD.store.get(ckey(listId, i) + ':who', '');
+        kids.push(LOD.el('input', { type: 'text', class: 'lod-assignee', placeholder: 'who?', value: who, oninput: function (e) { LOD.store.set(ckey(listId, i) + ':who', e.target.value); } }));
+      }
+      ul.appendChild(LOD.el('li', {}, [LOD.el('label', {}, kids)]));
+    });
+    var clear = LOD.el('button', { class: 'lod-btn ghost', onclick: function () { items.forEach(function (_, i) { LOD.store.remove(ckey(listId, i)); LOD.store.remove(ckey(listId, i) + ':who'); }); LOD.qsa('input', ul).forEach(function (el) { if (el.type === 'checkbox') el.checked = false; else el.value = ''; }); } }, 'Clear list');
+    return LOD.el('div', {}, [ul, clear]);
+  }
+  LOD.makeChecklist = makeList;
+
+  var RANGER = ['Permit + tags', 'IDs match the passenger list', 'PFD per person (count them)', 'Extra PFD (spare)', 'Throw bags', 'First-aid kit', 'Groover / toilet system', 'Fire pan', 'Spare oars / paddles', 'Repair kit', 'Water (enough to Echo Park refill)'];
+  var CHORES = ['Groover set up / packed', 'Kitchen up / broken down', 'Fire pan & ash-out', 'Boats tied high & bailed', 'Water filtered / jugs filled', 'Trash & micro-trash swept'];
+
+  function openChecklists() {
+    var content = LOD.el('div', {}, [
+      LOD.el('div', { class: 'lod-memjog' }, 'Personal reminders — not an official inspection. The ranger’s check is what counts.'),
+      LOD.el('h3', {}, 'Put-in ranger gear check'), makeList('ranger', RANGER),
+      LOD.el('h3', {}, 'Camp chores')
+    ]);
+    (DAYS || []).slice(0, 4).forEach(function (d) {
+      var det = LOD.el('details', { class: 'lod-chore-day' }, [
+        LOD.el('summary', {}, 'Night ' + d.n + ' · ' + d.camp),
+        makeList('chore-' + d.n, CHORES, { assignee: true })
+      ]);
+      content.appendChild(det);
+    });
+    LOD.openSheet({ title: '☑️ Checklists', content: content });
+  }
+
+  LOD.ready(function () {
+    // turn the Reference "packing — short version" list into checkboxes in place
+    var ref = LOD.$('reference');
+    if (ref) {
+      var h3s = LOD.qsa('h3', ref), packH = null;
+      h3s.forEach(function (h) { if (/packing/i.test(h.textContent)) packH = h; });
+      if (packH) {
+        var ul = packH.nextElementSibling; while (ul && ul.tagName !== 'UL') ul = ul.nextElementSibling;
+        if (ul && !ul.dataset.lodChecked) {
+          ul.dataset.lodChecked = '1'; ul.classList.add('lod-check');
+          LOD.qsa('li', ul).forEach(function (li, i) {
+            var checked = LOD.store.get(ckey('pack', i), '') === '1';
+            var cb = LOD.el('input', { type: 'checkbox', checked: checked ? true : false, onchange: function (e) { LOD.store.set(ckey('pack', i), e.target.checked ? '1' : '0'); } });
+            var lab = LOD.el('label', {}); while (li.firstChild) lab.appendChild(li.firstChild);
+            li.appendChild(cb); li.appendChild(lab);
+          });
+        }
+      }
+    }
+    LOD.registerTool({ icon: '☑️', label: 'Checklists', desc: 'Ranger check + camp chores', onClick: openChecklists });
+  });
+})();
+
+
+/* ===== 54-roster.js ===== */
+/* ============================================================================
+   ROSTER & BOATS [roster-boats] — people, boats, and a launch-count PROMPT
+   (never a green "OK" — the list can't see the river). localStorage.
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD, RKEY = 'lodore-roster';
+  function data() { return LOD.store.getJSON(RKEY, { people: [], boats: [] }) || { people: [], boats: [] }; }
+  function save(d) { LOD.store.setJSON(RKEY, d); }
+
+  function open() {
+    var d = data();
+    var content = LOD.el('div', {});
+    function render() {
+      content.innerHTML = '';
+      var boatOpts = d.boats.map(function (b, i) { return { v: i, t: b }; });
+      content.appendChild(LOD.el('div', { class: 'lod-count-prompt' }, '👀 Count ' + d.people.length + ' head' + (d.people.length === 1 ? '' : 's') + ' on the water NOW — this list can’t see the river.'));
+
+      content.appendChild(LOD.el('h3', {}, 'Boats'));
+      var bl = LOD.el('div', {});
+      d.boats.forEach(function (b, i) {
+        bl.appendChild(LOD.el('div', { class: 'lod-roster-row' }, [
+          LOD.el('input', { type: 'text', value: b, oninput: function (e) { d.boats[i] = e.target.value; save(d); } }),
+          LOD.el('button', { class: 'lod-btn ghost', onclick: function () { d.boats.splice(i, 1); d.people.forEach(function (p) { if (p.boat === i) p.boat = null; else if (p.boat > i) p.boat--; }); save(d); render(); } }, '✕')
+        ]));
+      });
+      bl.appendChild(LOD.el('button', { class: 'lod-btn ghost', onclick: function () { d.boats.push('Boat ' + (d.boats.length + 1)); save(d); render(); } }, '＋ Add boat'));
+      content.appendChild(bl);
+
+      content.appendChild(LOD.el('h3', {}, 'People'));
+      var pl = LOD.el('div', {});
+      d.people.forEach(function (p, i) {
+        var sel = LOD.el('select', { onchange: function (e) { p.boat = e.target.value === '' ? null : +e.target.value; save(d); } }, [LOD.el('option', { value: '' }, '— boat —')].concat(boatOpts.map(function (o) { return LOD.el('option', { value: o.v, selected: p.boat === o.v ? true : false }, o.t); })));
+        pl.appendChild(LOD.el('div', { class: 'lod-roster-row' }, [
+          LOD.el('input', { type: 'text', value: p.name, placeholder: 'name', oninput: function (e) { p.name = e.target.value; save(d); } }),
+          sel,
+          LOD.el('button', { class: 'lod-btn ghost', onclick: function () { d.people.splice(i, 1); save(d); render(); } }, '✕')
+        ]));
+      });
+      pl.appendChild(LOD.el('button', { class: 'lod-btn ghost', onclick: function () { d.people.push({ name: '', boat: null }); save(d); render(); } }, '＋ Add person'));
+      content.appendChild(pl);
+      content.appendChild(LOD.el('div', { class: 'lod-note', style: { marginTop: '10px' } }, 'Planning aid only — “roster says N” never replaces a visual on-water headcount. Export from Tools to back it up (phone storage can be cleared).'));
+    }
+    render();
+    LOD.openSheet({ title: '👥 Roster & boats', content: content });
+  }
+
+  LOD.ready(function () { LOD.registerTool({ icon: '👥', label: 'Roster & boats', desc: 'People, boats, launch headcount', onClick: open }); });
+})();
+
+
+/* ===== 56-data-editor.js ===== */
+/* ============================================================================
+   TRIP DATA EDITOR [import-trip-log] — author-only, off the river.
+   Edits the itinerary (landmark miles/names/notes + day bands) as an override
+   layer over the built-in arrays, then rebuilds the derived views. RIVER GPS
+   calibration and the hand-drawn diagrams never move. Marks "EDITED DATA".
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD, OKEY = 'lodore-data-override';
+  var TYPELABEL = { ramp: 'Ramp', rapid: 'RAPID', camp: 'OUR CAMP', camp2: 'Camp (others)', hike: 'Hike', poi: 'Point of interest', water: 'Water', lunch: 'Lunch' };
+
+  function rebuildDerived() {
+    if (typeof sorted === 'undefined') return;
+    sorted.sort(function (a, b) { return a.mi - b.mi; });
+    var tb = LOD.qs('#mileTable tbody');
+    if (tb) {
+      tb.innerHTML = '';
+      sorted.forEach(function (l, i) {
+        var tr = document.createElement('tr'), nx = 99;
+        for (var j = i + 1; j < sorted.length; j++) { if (sorted[j].mi > l.mi + 0.001) { nx = sorted[j].mi; break; } }
+        tr.dataset.mi = l.mi; tr.dataset.next = nx;
+        if (l.type === 'camp') tr.className = 'camp-row'; if (l.type === 'rapid') tr.className = 'rapid-row';
+        var nm = l.anchor ? '<a href="#' + l.anchor + '">' + l.name + '</a>' : l.name;
+        var bc = l.cls ? (l.cls.indexOf('IV') >= 0 || l.cls.indexOf('III+') >= 0 ? 'c4' : l.cls.indexOf('III') >= 0 ? 'c3' : 'c2') : '';
+        var badge = l.cls ? ' <span class="badge ' + bc + '">' + l.cls + '</span>' : '';
+        tr.innerHTML = '<td data-label="Mile"><b>' + fmt(l.mi) + (l.approx ? '±' : '') + '</b></td><td data-label="Feature">' + nm + badge +
+          '</td><td data-label="Type" class="sans small">' + (TYPELABEL[l.type] || l.type) + '</td><td data-label="Side">' + (l.side || '—') +
+          '</td><td data-label="Day">' + dayOf(l.mi).n + '</td><td data-label="Notes" class="small">' + (l.note || '') + '</td>';
+        tb.appendChild(tr);
+      });
+    }
+    ['lmSelect', 'fromSel', 'toSel'].forEach(function (id) {
+      var sel = LOD.$(id); if (!sel) return;
+      sel.innerHTML = id === 'lmSelect' ? '<option value="">— choose a landmark —</option>' : '';
+      sorted.forEach(function (l, i) { var o = document.createElement('option'); o.value = i; o.textContent = 'mi ' + fmt(l.mi) + (l.approx ? '± ' : ' — ') + l.name.split('—')[0].trim(); sel.appendChild(o); });
+    });
+    try { window.setMile(LOD.curMile()); } catch (e) {}
+  }
+
+  function applyOverride() {
+    var ov = LOD.store.getJSON(OKEY, null); if (!ov) return false;
+    if (ov.lm && typeof LM !== 'undefined') ov.lm.forEach(function (o, i) { if (LM[i]) { ['mi', 'name', 'side', 'type', 'cls', 'note'].forEach(function (k) { if (o[k] != null) LM[i][k] = k === 'mi' ? +o[k] : o[k]; }); } });
+    if (ov.days && typeof DAYS !== 'undefined') ov.days.forEach(function (o, i) { if (DAYS[i]) { ['from', 'to', 'date', 'camp'].forEach(function (k) { if (o[k] != null) DAYS[i][k] = (k === 'from' || k === 'to') ? +o[k] : o[k]; }); } });
+    return true;
+  }
+  function badge(on) {
+    var b = LOD.$('lodEditedBadge');
+    if (on && !b) LOD.addNav(LOD.el('span', { id: 'lodEditedBadge', class: 'lod-chip', style: { color: 'var(--red)', borderColor: 'var(--red)' }, title: 'Custom itinerary loaded' }, 'EDITED'), { before: true });
+    if (!on && b) b.remove();
+  }
+
+  function editor() {
+    if (!confirm('Trip data editor — for the trip author, OFF the river.\nEdits change camp/landmark miles and can mislead on the water. Continue?')) return;
+    var draft = { lm: LM.map(function (l) { return { mi: l.mi, name: l.name, side: l.side, type: l.type, cls: l.cls || '', note: l.note || '' }; }), days: DAYS.map(function (d) { return { from: d.from, to: d.to, date: d.date, camp: d.camp }; }) };
+    var content = LOD.el('div', {});
+    content.appendChild(LOD.el('div', { class: 'lod-memjog' }, 'EDITED DATA is NOT surveyed — the river outranks this document. RIVER GPS calibration & rapid diagrams are fixed and do not move.'));
+
+    content.appendChild(LOD.el('h3', {}, 'Day bands'));
+    draft.days.forEach(function (d, i) {
+      content.appendChild(LOD.el('div', { class: 'lod-ed-row' }, [
+        LOD.el('span', { class: 'lod-note' }, 'Day ' + (i + 1)),
+        num(d, 'from'), num(d, 'to'),
+        txt(d, 'date', 'date'), txt(d, 'camp', 'camp')
+      ]));
+    });
+    content.appendChild(LOD.el('h3', {}, 'Landmarks'));
+    draft.lm.forEach(function (l) {
+      content.appendChild(LOD.el('div', { class: 'lod-ed-row' }, [ num(l, 'mi'), txt(l, 'name', 'name'), txt(l, 'side', 'L/R'), txt(l, 'note', 'note') ]));
+    });
+    var apply = LOD.el('button', { class: 'lod-btn primary', onclick: function () {
+      var bad = null;
+      draft.lm.forEach(function (l) { if (isNaN(+l.mi) || +l.mi < 0 || +l.mi > (TAKEOUT || 43.3)) bad = l.name; });
+      draft.days.forEach(function (d) { if (isNaN(+d.from) || isNaN(+d.to)) bad = 'day ' + d.date; });
+      if (bad) { LOD.toast('Invalid mile in: ' + bad + ' (0–' + (TAKEOUT || 43.3) + ')', { warn: true }); return; }
+      LOD.store.setJSON(OKEY, draft); applyOverride(); rebuildDerived(); badge(true); LOD.closeSheet(); LOD.toast('Custom itinerary applied. Export from Tools to reuse next trip.');
+    } }, 'Apply edits');
+    var revert = LOD.el('button', { class: 'lod-btn ghost', onclick: function () { LOD.store.remove(OKEY); LOD.toast('Reverting to built-in itinerary…'); setTimeout(function () { location.reload(); }, 500); } }, 'Revert to built-in');
+    content.appendChild(LOD.el('div', { style: { display: 'flex', gap: '8px', margin: '12px 0', flexWrap: 'wrap' } }, [apply, revert]));
+
+    LOD.openSheet({ title: '✏️ Trip data editor', content: content });
+    function num(o, k) { return LOD.el('input', { type: 'number', step: '0.1', class: 'lod-ed-num', value: o[k], 'aria-label': k, oninput: function (e) { o[k] = e.target.value; } }); }
+    function txt(o, k, ph) { return LOD.el('input', { type: 'text', class: 'lod-ed-txt', value: o[k] || '', placeholder: ph, 'aria-label': k, oninput: function (e) { o[k] = e.target.value; } }); }
+  }
+
+  LOD.ready(function () {
+    if (applyOverride()) { rebuildDerived(); badge(true); }
+    LOD.registerTool({ icon: '✏️', label: 'Trip data editor', desc: 'Author-only — reuse next trip', onClick: editor });
+  });
+})();
+
+
+/* ===== 58-photos.js ===== */
+/* ============================================================================
+   JOURNAL PHOTOS [journal-photos] — optional, IndexedDB blobs, memory-only.
+   Feature-detected; hides if IndexedDB is unavailable (e.g. many file:// copies).
+   Never surfaced in the locator/scout tiles — "memory, not scouting evidence".
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+  if (!('indexedDB' in window)) return;
+  var db = null, CAP = 30;
+
+  function open(cb) {
+    try {
+      var req = indexedDB.open('lodore-photos', 1);
+      req.onupgradeneeded = function () { req.result.createObjectStore('photos', { keyPath: 'id' }); };
+      req.onsuccess = function () { db = req.result; cb(true); };
+      req.onerror = function () { cb(false); };
+    } catch (e) { cb(false); }
+  }
+  function tx(mode) { return db.transaction('photos', mode).objectStore('photos'); }
+
+  function downscale(file, done) {
+    try {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        try {
+          var max = 1024, s = Math.min(1, max / Math.max(img.width, img.height));
+          var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(function (b) { URL.revokeObjectURL(url); done(b || file); }, 'image/jpeg', 0.7);
+        } catch (e) { URL.revokeObjectURL(url); done(file); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); done(null); };
+      img.src = url;
+    } catch (e) { done(null); }
+  }
+
+  open(function (ok) {
+    if (!ok || !db) return; // stays disabled; text journal still works
+
+    LOD.photoPicker = function () {
+      var input = LOD.el('input', { type: 'file', accept: 'image/*', style: { display: 'none' }, onchange: function (e) { btn._file = e.target.files[0] || null; btn.textContent = btn._file ? '📷 photo ✓' : '📷 add photo'; } });
+      var btn = LOD.el('button', { class: 'lod-btn ghost', onclick: function () { input.click(); } }, '📷 add photo');
+      var wrap = LOD.el('span', {}, [btn, input]); wrap._file = null;
+      Object.defineProperty(wrap, '_file', { get: function () { return btn._file; }, set: function (v) { btn._file = v; }, configurable: true });
+      return wrap;
+    };
+    LOD.photoSave = function (id, file, cb) {
+      var count = tx('readonly').count(); count.onsuccess = function () {
+        if (count.result >= CAP) { LOD.toast('Photo cap reached (' + CAP + ') — delete some first.', { warn: true }); cb && cb(false); return; }
+        downscale(file, function (blob) { if (!blob) { cb && cb(false); return; } try { tx('readwrite').put({ id: id, blob: blob }); cb && cb(true); } catch (e) { cb && cb(false); } });
+      };
+      count.onerror = function () { cb && cb(false); };
+    };
+    LOD.photoThumb = function (id, row) {
+      try {
+        var r = tx('readonly').get(id);
+        r.onsuccess = function () { if (!r.result) return; var u = URL.createObjectURL(r.result.blob); var im = LOD.el('img', { class: 'lod-journal-photo', src: u, alt: 'journal photo (memory, not scouting evidence)', loading: 'lazy' }); im.onload = function () { setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }; row.appendChild(im); };
+      } catch (e) {}
+    };
+    LOD.photoDelete = function (id) { try { tx('readwrite').delete(id); } catch (e) {} };
+  });
+})();
+
+
+/* ===== 60-bonus.js ===== */
+/* ============================================================================
+   BONUS FEATURES (surprise) — both 100% offline, self-contained.
+   A) "Tonight's Sky & Darkness" — sun/twilight/moon computed on-device (NOAA
+      solar math + synodic moon), tied to your camp's latitude & the trip date.
+   B) "Tiki Night" secret party mode — festive skin, castaway drink generator,
+      and a live countdown to Big Island. (Easter egg: tap the 🌺.)
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD, D = LOD.DATA;
+  var RAD = Math.PI / 180;
+  function norm(x, m) { m = m || 360; return ((x % m) + m) * 1 % m; }
+  function sinD(d) { return Math.sin(d * RAD); } function cosD(d) { return Math.cos(d * RAD); } function tanD(d) { return Math.tan(d * RAD); }
+
+  /* Sunrise/Sunset Almanac algorithm → local decimal hours (tz offset in hours). */
+  function sunEvent(dObj, lat, lng, zenith, rising, tz) {
+    var start = new Date(dObj.getFullYear(), 0, 0);
+    var N = Math.round((dObj - start) / 864e5);
+    var lngHour = lng / 15;
+    var t = N + ((rising ? 6 : 18) - lngHour) / 24;
+    var M = 0.9856 * t - 3.289;
+    var L = norm(M + 1.916 * sinD(M) + 0.020 * sinD(2 * M) + 282.634);
+    var RA = norm(Math.atan(0.91764 * tanD(L)) / RAD);
+    RA += (Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90);
+    RA /= 15;
+    var sinDec = 0.39782 * sinD(L), cosDec = Math.cos(Math.asin(sinDec));
+    var cosH = (cosD(zenith) - sinDec * sinD(lat)) / (cosDec * cosD(lat));
+    if (cosH > 1 || cosH < -1) return null; // sun never reaches this altitude
+    var H = (rising ? 360 - Math.acos(cosH) / RAD : Math.acos(cosH) / RAD) / 15;
+    var T = H + RA - 0.06571 * t - 6.622;
+    var UT = norm(T - lngHour, 24);
+    return norm(UT + tz, 24);
+  }
+  function hm(h) { if (h == null) return '—'; var m = Math.round(h * 60), hh = Math.floor(m / 60) % 24, mm = m % 60; var ap = hh < 12 ? 'a' : 'p', h12 = ((hh + 11) % 12) + 1; return h12 + ':' + ('0' + mm).slice(-2) + ap; }
+
+  function moon(dObj) {
+    var known = Date.UTC(2000, 0, 6, 18, 14), syn = 29.530588853;
+    var age = (((dObj.getTime() - known) / 864e5) % syn + syn) % syn;
+    var illum = (1 - Math.cos(2 * Math.PI * age / syn)) / 2;
+    var names = ['new', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full', 'waning gibbous', 'last quarter', 'waning crescent'];
+    var name = names[Math.floor((age / syn) * 8 + 0.5) % 8];
+    return { age: age, illum: illum, name: name };
+  }
+
+  function skyContent() {
+    var m = LOD.curMile(), ll = LOD.mileToLatLng(m) || { lat: 40.5, lng: -108.9 };
+    var d = new Date(), tz = D.MDT_OFFSET;
+    var sunset = sunEvent(d, ll.lat, ll.lng, 90.833, false, tz);
+    var civil = sunEvent(d, ll.lat, ll.lng, 96, false, tz);
+    var astro = sunEvent(d, ll.lat, ll.lng, 108, false, tz);
+    var dawn = sunEvent(d, ll.lat, ll.lng, 96, true, tz);
+    var sunrise = sunEvent(d, ll.lat, ll.lng, 90.833, true, tz);
+    var mo = moon(d);
+    var nowH = d.getHours() + d.getMinutes() / 60;
+    var countdown = '';
+    if (sunset != null && nowH < sunset) countdown = 'Sunset in ' + dur(sunset - nowH);
+    else if (civil != null && nowH < civil) countdown = 'Dark (end of civil twilight) in ' + dur(civil - nowH);
+    else countdown = 'It’s dark — look up.';
+
+    var box = LOD.el('div', {});
+    box.appendChild(LOD.el('div', { class: 'lod-sky-count', id: 'lodSkyCount' }, countdown));
+    box.appendChild(LOD.el('div', { class: 'lod-sky-grid' }, [
+      cell('Sunrise', hm(sunrise)), cell('Sunset', hm(sunset)),
+      cell('Dusk (civil)', hm(civil)), cell('True dark', hm(astro)),
+      cell('Dawn (civil)', hm(dawn)), cell('Moon', Math.round(mo.illum * 100) + '% ' + mo.name)
+    ]));
+    box.appendChild(LOD.el('div', { class: 'lod-note', style: { marginTop: '8px' } },
+      'Computed on-device for your latitude (mile ' + fmt(m) + ') and today’s date — all times MDT, no network. Canyon rims steal 1–3 hours of direct sun on each end, so real dark comes earlier than “true dark”.'));
+    box.appendChild(LOD.el('div', { class: 'lod-note' },
+      mo.illum < 0.15 ? '🌑 Near-moonless — a deep dark-sky window tonight. The Milky Way core is up in the south after dark.' :
+      mo.illum > 0.85 ? '🌕 Bright moon tonight — washes out fainter stars until it sets.' :
+      '🌓 Partial moon — decent stars once it’s low.'));
+    return box;
+    function cell(k, v) { return LOD.el('div', { class: 'lod-sky-cell' }, [LOD.el('div', { class: 'lod-note' }, k), LOD.el('div', { class: 'lod-sky-val' }, v)]); }
+  }
+  function dur(h) { var mins = Math.round(h * 60); return (mins >= 60 ? Math.floor(mins / 60) + 'h ' : '') + (mins % 60) + 'm'; }
+  function openSky() { LOD.openSheet({ title: '✨ Tonight’s sky & darkness', content: skyContent() }); }
+
+  /* ---------------- Bonus B: Tiki Night ---------------- */
+  function tikiCountdown() {
+    var d = D.parseTripDate('Aug 5'); if (!d) return null; d.setHours(19, 0, 0, 0);
+    var ms = d - new Date();
+    if (ms < -6 * 3600e3 && ms > -30 * 3600e3) return '🌺 It’s Tiki Night on Big Island — send it.';
+    if (ms < 0) return null;
+    var days = Math.floor(ms / 864e5), hrs = Math.floor((ms % 864e5) / 36e5);
+    return '🌺 Tiki Night in ' + days + 'd ' + hrs + 'h — pack the Hawaiian shirt.';
+  }
+  function drinkCard() {
+    var idx = Math.floor((Date.now() / 997) % D.TIKI_DRINKS.length); // pseudo-random without Math.random dependence
+    var dr = D.TIKI_DRINKS[idx];
+    return LOD.el('div', { class: 'lod-drink' }, [
+      LOD.el('div', { class: 'lod-drink-name' }, dr.name), LOD.el('div', { class: 'lod-chip' }, dr.kind),
+      LOD.el('p', {}, dr.build)
+    ]);
+  }
+  function openTiki() {
+    var cd = tikiCountdown();
+    var host = LOD.el('div', {});
+    if (cd) host.appendChild(LOD.el('div', { class: 'lod-tiki-count' }, cd));
+    var drinkBox = LOD.el('div', {}, [drinkCard()]);
+    host.appendChild(LOD.el('button', { class: 'lod-btn primary', onclick: function () { drinkBox.innerHTML = ''; drinkBox.appendChild(drinkCard()); LOD.haptic(15); } }, '🍹 Mix me a castaway'));
+    host.appendChild(drinkBox);
+    var on = document.body.classList.contains('lod-tiki');
+    host.appendChild(LOD.el('label', { class: 'lod-setrow', style: { marginTop: '10px' } }, [
+      LOD.el('input', { type: 'checkbox', checked: on ? true : false, onchange: function (e) { setTiki(e.target.checked); } }),
+      LOD.el('span', {}, 'Tiki party mode (festive skin)')
+    ]));
+    host.appendChild(LOD.el('div', { class: 'lod-note' }, 'Night 4, Big Island. Hawaiian shirts ride in the day bag. Drinks are improvisable from a river cooler — mix responsibly and keep them away from the groover.'));
+    LOD.openSheet({ title: '🌺 Tiki Night', content: host });
+  }
+  function setTiki(on) { document.body.classList.toggle('lod-tiki', on); LOD.store.set('lodore-tiki', on ? '1' : '0'); }
+
+  LOD.ready(function () {
+    // Sky: Tools + a compact line in Conditions
+    LOD.registerTool({ icon: '✨', label: 'Tonight’s sky', desc: 'Sunset, darkness & moon — offline', onClick: openSky });
+    var cond = LOD.$('conditions');
+    if (cond) { var w = cond.querySelector('.wrap') || cond; w.appendChild(LOD.el('div', { class: 'lod-sky-line' }, [ LOD.el('button', { class: 'lod-btn ghost', onclick: openSky }, '✨ Tonight’s sky & darkness clock ›') ])); }
+
+    // Tiki: Tools + easter egg on the 🌺
+    LOD.registerTool({ icon: '🌺', label: 'Tiki Night', desc: 'Countdown + drink generator', onClick: openTiki });
+    if (LOD.store.get('lodore-tiki', '0') === '1') setTiki(true);
+    var tiki = LOD.$('tiki');
+    if (tiki) {
+      var h2 = tiki.querySelector('h2'); if (h2) { h2.style.cursor = 'pointer'; h2.title = 'Tap for Tiki Night 🌺'; h2.addEventListener('click', openTiki); }
+      LOD.qsa('.tiki-head h3', tiki).forEach(function (h) { h.style.cursor = 'pointer'; h.addEventListener('click', openTiki); });
+    }
+    // live-update the sky countdown if that sheet is open
+    setInterval(function () { var el = LOD.$('lodSkyCount'); if (el) { var fresh = skyContent().querySelector('.lod-sky-count'); if (fresh) el.textContent = fresh.textContent; } }, 60000);
+  });
+})();
+
+
+/* ===== 70-game.js ===== */
+/* ============================================================================
+   RAPID RUNNER — a 2D top-down "run the rapid" game. One level per rapid (17),
+   obstacles ported from the real hand-drawn diagram geometry (LOD.DATA.GAME).
+   Steer the raft down the tongue; dodge rocks; NEVER hit a hole / sieve /
+   undercut / wall. Teaches the real line — but it is a GAME, not a scouting tool.
+   100% offline (canvas + arrays). Best scores in localStorage.
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD, D = LOD.DATA;
+  var FATAL = { hole: 1, sieve: 1, undercut: 1, wall: 1 };
+  var GKEY = 'lodore-game';
+  var scores = LOD.store.getJSON(GKEY, {}) || {};
+
+  var overlay, cv, ctx, hud, msg, raf = null, state = 'menu';
+  var lvl, boat, order, curIdx, keys = {}, pointer = null, bumps = 0, elapsed = 0, last = 0;
+
+  function speedFor(cls) { return /IV/.test(cls) ? 155 : /III/.test(cls) ? 125 : /II/.test(cls) ? 98 : 90; }
+
+  /* ---------------- menu ---------------- */
+  function openMenu() {
+    ensureOverlay();
+    state = 'menu'; if (raf) cancelAnimationFrame(raf); raf = null;
+    cv.style.display = 'none'; hud.style.display = 'none'; document.getElementById('lodGameCtrl').style.display = 'none';
+    msg.style.display = 'block'; msg.className = 'lod-game-msg menu';
+    var wrap = LOD.el('div', {});
+    wrap.appendChild(LOD.el('h2', { class: 'lod-game-title' }, '🚣 Rapid Runner'));
+    wrap.appendChild(LOD.el('p', { class: 'lod-game-lede' }, 'Run all 17 rapids of the trip. Steer with ◀ ▶ (or drag / arrow keys). Dodge rocks; never hit a hole, sieve, undercut, or wall. It’s a game — the real river’s lines change with flow. Scout on the day.'));
+    order = D.GAME_ORDER;
+    (DAYS || []).forEach(function (day) {
+      var inDay = order.filter(function (k) { return D.GAME[k].mi > day.from - 0.01 && D.GAME[k].mi <= day.to + 0.01; });
+      if (!inDay.length) return;
+      wrap.appendChild(LOD.el('div', { class: 'lod-game-dayhd' }, 'Day ' + day.n + ' — ' + day.date));
+      var grid = LOD.el('div', { class: 'lod-game-grid' });
+      inDay.forEach(function (k) {
+        var g = D.GAME[k], sc = scores[k];
+        grid.appendChild(LOD.el('button', { class: 'lod-game-card', onclick: function () { startLevel(order.indexOf(k)); } }, [
+          LOD.el('div', { class: 'lod-game-cardname' }, g.name),
+          LOD.el('div', { class: 'lod-note' }, 'mi ' + g.mi + ' · Class ' + g.cls),
+          LOD.el('div', { class: 'lod-game-stars' }, sc ? '★'.repeat(sc.stars) + '☆'.repeat(3 - sc.stars) : '— — —')
+        ]));
+      });
+      wrap.appendChild(grid);
+    });
+    wrap.appendChild(LOD.el('div', { class: 'lod-game-menubtns' }, [
+      LOD.el('button', { class: 'lod-btn primary', onclick: function () { startLevel(0, true); } }, '▶ Run the whole canyon'),
+      LOD.el('button', { class: 'lod-btn', onclick: closeGame }, 'Close')
+    ]));
+    msg.innerHTML = ''; msg.appendChild(wrap);
+  }
+
+  /* ---------------- level setup ---------------- */
+  function startLevel(idx, sequential) {
+    curIdx = idx; lvl = D.GAME[order[idx]]; lvl._key = order[idx]; lvl._seq = !!sequential;
+    boat = { x: lvl.start, y: 22, tx: lvl.start }; bumps = 0; elapsed = 0; pointer = null; keys = {};
+    state = 'play'; last = 0;
+    msg.style.display = 'none'; cv.style.display = 'block'; hud.style.display = 'flex'; document.getElementById('lodGameCtrl').style.display = 'flex';
+    hud.innerHTML = '';
+    hud.appendChild(LOD.el('div', {}, [ LOD.el('b', {}, lvl.name + ' · ' + lvl.cls), LOD.el('div', { class: 'lod-game-move' }, '➜ ' + lvl.move) ]));
+    hud.appendChild(LOD.el('button', { class: 'lod-btn ghost', onclick: openMenu }, '⏸ Menu'));
+    resize();
+    if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+
+  /* ---------------- transform + drawing ---------------- */
+  var scale = 1, offX = 0, offY = 0;
+  function resize() {
+    if (!cv) return;
+    var availW = overlay.clientWidth, availH = overlay.clientHeight - 190;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.style.width = availW + 'px'; cv.style.height = availH + 'px';
+    cv.width = availW * dpr; cv.height = availH * dpr;
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    scale = Math.min(availW / lvl.w, availH / lvl.h);
+    offX = (availW - lvl.w * scale) / 2; offY = (availH - lvl.h * scale) / 2;
+  }
+  function sx(x) { return offX + x * scale; } function sy(y) { return offY + y * scale; }
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || v; }
+
+  function drawScene() {
+    if (!ctx) return;
+    var W = cv.clientWidth, H = cv.clientHeight;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = css('--buff'); ctx.fillRect(0, 0, W, H);
+    // water channel
+    ctx.fillStyle = css('--river-tint'); ctx.fillRect(sx(12), sy(0), (lvl.w - 24) * scale, lvl.h * scale);
+    ctx.strokeStyle = css('--river'); ctx.lineWidth = 2; ctx.strokeRect(sx(12), sy(0), (lvl.w - 24) * scale, lvl.h * scale);
+    // finish line
+    ctx.strokeStyle = css('--green'); ctx.setLineDash([8, 6]); ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(sx(12), sy(lvl.h - 6)); ctx.lineTo(sx(lvl.w - 12), sy(lvl.h - 6)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = css('--green'); ctx.font = "700 12px 'Avenir Next',Segoe UI,Arial,sans-serif"; ctx.textAlign = 'center';
+    ctx.fillText('▼ eddy / runout', sx(lvl.w / 2), sy(lvl.h - 12));
+    // recommended line (faint)
+    if (lvl.line) { ctx.strokeStyle = css('--ink'); ctx.globalAlpha = .18; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.beginPath(); lvl.line.forEach(function (p, i) { i ? ctx.lineTo(sx(p[0]), sy(p[1])) : ctx.moveTo(sx(p[0]), sy(p[1])); }); ctx.stroke(); ctx.globalAlpha = 1; }
+    // obstacles
+    lvl.obst.forEach(function (o) { drawObstacle(o); });
+    // boat
+    drawBoat();
+  }
+  function drawObstacle(o) {
+    var red = css('--red'), ink = css('--ink');
+    if (o.t === 'wave') { ctx.strokeStyle = css('--river'); ctx.lineWidth = 2.4; for (var i = 0; i < 3; i++) { ctx.beginPath(); var yy = sy(o.y + i * 8); ctx.moveTo(sx(o.x - 14), yy); ctx.quadraticCurveTo(sx(o.x - 7), yy - 6, sx(o.x), yy); ctx.quadraticCurveTo(sx(o.x + 7), yy + 6, sx(o.x + 14), yy); ctx.stroke(); } return; }
+    if (o.t === 'boil') { ctx.strokeStyle = css('--river'); ctx.setLineDash([3, 3]); ctx.lineWidth = 2; ellipse(o.x, o.y, o.rx, o.ry); ctx.stroke(); ctx.setLineDash([]); return; }
+    if (o.t === 'rock') { ctx.fillStyle = ink; ctx.globalAlpha = .85; ellipse(o.x, o.y, o.rx, o.ry); ctx.fill(); ctx.globalAlpha = 1; label(o); return; }
+    if (o.t === 'hole') { ctx.strokeStyle = red; ctx.lineWidth = 3.4; ellipse(o.x, o.y, o.rx, o.ry); ctx.stroke(); ctx.fillStyle = red; ellipse(o.x, o.y, o.rx * .45, o.ry * .45); ctx.fill(); label(o, red); return; }
+    // sieve / undercut / wall => hatched danger
+    ctx.save(); ellipse(o.x, o.y, o.rx, o.ry); ctx.clip();
+    ctx.fillStyle = css('--red-tint'); ctx.fillRect(sx(o.x - o.rx), sy(o.y - o.ry), o.rx * 2 * scale, o.ry * 2 * scale);
+    ctx.strokeStyle = red; ctx.lineWidth = 2;
+    for (var xx = -o.rx; xx < o.rx * 2; xx += 7) { ctx.beginPath(); ctx.moveTo(sx(o.x - o.rx + xx), sy(o.y - o.ry)); ctx.lineTo(sx(o.x - o.rx + xx + o.ry * 2), sy(o.y + o.ry)); ctx.stroke(); }
+    ctx.restore();
+    ctx.strokeStyle = red; ctx.lineWidth = 2; ellipse(o.x, o.y, o.rx, o.ry); ctx.stroke(); label(o, red);
+  }
+  function label(o, color) { if (!o.name) return; ctx.fillStyle = color || css('--ink'); ctx.font = "700 10px 'Avenir Next',Segoe UI,Arial,sans-serif"; ctx.textAlign = 'center'; ctx.fillText(o.name, sx(o.x), sy(o.y - (o.ry || 8) - 4)); }
+  function ellipse(x, y, rx, ry) { ctx.beginPath(); ctx.ellipse(sx(x), sy(y), (rx || 8) * scale, (ry || 8) * scale, 0, 0, 7); }
+  function drawBoat() {
+    var x = sx(boat.x), y = sy(boat.y), r = 9 * scale;
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = css('--green'); ctx.strokeStyle = css('--paper'); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(0, 0, r * .7, r * 1.15, 0, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = css('--paper'); ctx.beginPath(); ctx.moveTo(0, r * 1.1); ctx.lineTo(-3, r * .4); ctx.lineTo(3, r * .4); ctx.fill();
+    ctx.restore();
+  }
+
+  /* ---------------- loop ---------------- */
+  function loop(ts) {
+    if (state !== 'play') return;
+    if (!last) last = ts; var dt = Math.min(0.05, (ts - last) / 1000); last = ts; elapsed += dt;
+    // steering
+    var steer = 150;
+    if (pointer != null) boat.x += Math.max(-steer * dt, Math.min(steer * dt, (pointer - boat.x)));
+    else { var dir = (keys.left ? -1 : 0) + (keys.right ? 1 : 0); boat.x += dir * steer * dt; }
+    boat.x = Math.max(15, Math.min(lvl.w - 15, boat.x));
+    // drift downstream
+    boat.y += speedFor(lvl.cls) * dt;
+    // collisions
+    for (var i = 0; i < lvl.obst.length; i++) { var o = lvl.obst[i]; if (hit(o)) { onHit(o); if (state !== 'play') { return; } } }
+    if (boat.y >= lvl.h - 8) { win(); return; }
+    drawScene();
+    raf = requestAnimationFrame(loop);
+  }
+  function hit(o) {
+    if (o.t === 'wave') return false;
+    var rx = (o.rx || 15) + 6, ry = (o.ry || 12) + 6;
+    var dx = (boat.x - o.x) / rx, dy = (boat.y - o.y) / ry;
+    return dx * dx + dy * dy < 1;
+  }
+  var lastBump = {};
+  function onHit(o) {
+    if (FATAL[o.t]) { lose(o); return; }
+    if (o.t === 'boil') { boat.x += (boat.x < o.x ? -1 : 1) * 6; return; }
+    // rock bump (throttle repeat per rock)
+    var id = o.x + ',' + o.y; if (elapsed - (lastBump[id] || -9) < 0.6) return; lastBump[id] = elapsed;
+    bumps++; boat.x += (boat.x < o.x ? -1 : 1) * 22; boat.y -= 6; LOD.haptic(30); LOD.beep(200, 90, 'square', 0.05);
+  }
+
+  /* ---------------- outcomes ---------------- */
+  function win() {
+    state = 'won';
+    var stars = bumps === 0 ? 3 : bumps <= 2 ? 2 : 1;
+    var score = Math.max(0, Math.round(1000 - elapsed * 20 - bumps * 120));
+    var best = scores[lvl._key];
+    if (!best || score > best.best) scores[lvl._key] = { best: score, stars: stars, clean: bumps === 0 };
+    else if (stars > best.stars) best.stars = stars;
+    LOD.store.setJSON(GKEY, scores);
+    LOD.beep(660, 120, 'sine', 0.1); setTimeout(function () { LOD.beep(990, 160, 'sine', 0.1); }, 120); LOD.haptic([40, 40, 90]);
+    showMsg('won', LOD.el('div', {}, [
+      LOD.el('h2', { class: 'lod-game-title' }, 'Clean line! ' + '★'.repeat(stars) + '☆'.repeat(3 - stars)),
+      LOD.el('p', {}, bumps === 0 ? 'No contact — textbook.' : bumps + ' rock bump' + (bumps === 1 ? '' : 's') + ' · ' + elapsed.toFixed(1) + 's'),
+      LOD.el('p', { class: 'lod-note' }, 'In real life: ' + lvl.move + ' — but flows change the line. Scout on the day.'),
+      btnRow(true)
+    ]));
+  }
+  function lose(o) {
+    state = 'lost';
+    LOD.beep(140, 300, 'sawtooth', 0.09); LOD.haptic([200, 80, 200]);
+    var f = D.FATAL[lvl.anchor];
+    showMsg('lost', LOD.el('div', {}, [
+      LOD.el('h2', { class: 'lod-game-title bad' }, 'Flipped!'),
+      LOD.el('p', {}, 'You hit the ' + (o.name || o.t) + '.'),
+      f ? LOD.el('p', { class: 'lod-rulewarn' }, 'Real hazard: ' + f.hazard + ' — ' + f.why) : LOD.el('p', { class: 'lod-note' }, 'Stay on the tongue and off the walls.'),
+      btnRow(false)
+    ]));
+  }
+  function btnRow(won) {
+    var isLast = curIdx >= order.length - 1;
+    return LOD.el('div', { class: 'lod-game-menubtns' }, [
+      won && !isLast ? LOD.el('button', { class: 'lod-btn primary', onclick: function () { startLevel(curIdx + 1, lvl._seq); } }, 'Next rapid ▶') : null,
+      won && isLast ? LOD.el('div', { class: 'lod-game-title' }, '🏁 Take-out! You ran the whole canyon.') : null,
+      LOD.el('button', { class: 'lod-btn', onclick: function () { startLevel(curIdx); } }, won ? 'Replay' : 'Retry'),
+      LOD.el('button', { class: 'lod-btn ghost', onclick: openMenu }, 'Menu'),
+      lvl.anchor ? LOD.el('button', { class: 'lod-btn ghost', onclick: function () { closeGame(); location.hash = '#' + lvl.anchor; } }, 'Real notes ›') : null
+    ]);
+  }
+  function showMsg(cls, node) {
+    cv.style.display = 'none'; hud.style.display = 'none'; document.getElementById('lodGameCtrl').style.display = 'none';
+    msg.style.display = 'block'; msg.className = 'lod-game-msg ' + cls; msg.innerHTML = ''; msg.appendChild(node);
+  }
+
+  /* ---------------- overlay + controls ---------------- */
+  function ensureOverlay() {
+    if (overlay) { overlay.hidden = false; document.body.style.overflow = 'hidden'; return; }
+    cv = LOD.el('canvas', { id: 'lodGameCanvas' });
+    try { ctx = cv.getContext('2d'); } catch (e) { ctx = null; }
+    hud = LOD.el('div', { id: 'lodGameHud' });
+    msg = LOD.el('div', { class: 'lod-game-msg' });
+    var mk = function (lbl, on) {
+      var b = LOD.el('button', { class: 'lod-game-arrow', 'aria-label': on }, lbl);
+      b.addEventListener('pointerdown', function (e) { e.preventDefault(); keys[on] = true; pointer = null; });
+      b.addEventListener('pointerup', function () { keys[on] = false; });
+      b.addEventListener('pointerleave', function () { keys[on] = false; });
+      return b;
+    };
+    var ctrl = LOD.el('div', { id: 'lodGameCtrl' }, [ mk('◀', 'left'), mk('▶', 'right') ]);
+    var bar = LOD.el('div', { id: 'lodGameBar' }, [
+      LOD.el('span', { class: 'lod-game-brand' }, '🚣 Rapid Runner'),
+      LOD.el('span', { class: 'lod-note', style: { color: '#ddd' } }, 'a game — the river outranks it; scout on the day'),
+      LOD.el('button', { class: 'lod-btn ghost', style: { color: '#fff', borderColor: '#fff' }, onclick: closeGame }, '✕ Close')
+    ]);
+    overlay = LOD.el('div', { id: 'lodGame' }, [bar, hud, cv, msg, ctrl]);
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+    // steer by dragging on the canvas
+    cv.addEventListener('pointerdown', function (e) { setPtr(e); });
+    cv.addEventListener('pointermove', function (e) { if (e.buttons) setPtr(e); });
+    cv.addEventListener('pointerup', function () { pointer = null; });
+    function setPtr(e) { var r = cv.getBoundingClientRect(); pointer = (e.clientX - r.left - offX) / scale; }
+    document.addEventListener('keydown', function (e) { if (!overlay || overlay.hidden) return; if (e.key === 'ArrowLeft') { keys.left = true; pointer = null; } if (e.key === 'ArrowRight') { keys.right = true; pointer = null; } if (e.key === 'Escape') openMenu(); });
+    document.addEventListener('keyup', function (e) { if (e.key === 'ArrowLeft') keys.left = false; if (e.key === 'ArrowRight') keys.right = false; });
+    window.addEventListener('resize', function () { if (overlay && !overlay.hidden && state === 'play') resize(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden && state === 'play') openMenu(); });
+  }
+  function closeGame() { if (raf) cancelAnimationFrame(raf); raf = null; state = 'menu'; if (overlay) overlay.hidden = true; document.body.style.overflow = ''; }
+
+  LOD.ready(function () {
+    LOD.navBtn('🎮 Game', openMenu, { title: 'Rapid Runner game' });
+    LOD.registerTool({ icon: '🎮', label: 'Rapid Runner', desc: 'Run all 17 rapids — a game', onClick: openMenu });
+    var idx = LOD.$('rapids-index');
+    if (idx) { var w = idx.querySelector('.wrap') || idx; w.appendChild(LOD.el('div', { style: { margin: '10px 0' } }, [ LOD.el('button', { class: 'lod-btn primary', onclick: openMenu }, '🎮 Play Rapid Runner — run all 17 rapids') ])); }
+  });
+})();
+
+
+/* ===== 99-init.js ===== */
+/* ============================================================================
+   LODORE ENHANCE — finalizer. Runs after all modules register their inits.
+   ============================================================================ */
+(function () {
+  'use strict';
+  var LOD = window.LOD;
+  function go() { try { LOD.runInits(); } catch (e) { if (window.console) console.warn('[LOD]', e); } window.__LODORE_EOF__ = true; }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();
+
+</script>
 </html>
+<!--LODORE-END-->
